@@ -4,7 +4,7 @@
 const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>Array.from(root.querySelectorAll(s));
 const node=(tag,cls,text,translate=true)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=translate?String(t(text)):String(text);return n};
 const button=(text,cls='btn')=>{const b=node('button',cls,text);b.type='button';return b};
-const money=value=>new Intl.NumberFormat(copy.locale,{style:'currency',currency:'BRL',maximumFractionDigits:0}).format(value);
+const money=value=>new Intl.NumberFormat(holtzLocale.locale,{style:'currency',currency:'BRL',maximumFractionDigits:0}).format(value);
 const studio=Object.freeze({
  email:$('#contactEmail').getAttribute('href').replace(/^mailto:/,'').split('?')[0],
  whatsapp:new URL($('#contactWhatsapp').href).pathname.replace(/\D/g,''),

@@ -1909,17 +1909,17 @@ function readLocale(){
  try{const saved=localStorage.getItem('holtz.locale');if(localeOptions.includes(saved))return saved}catch{}
  return 'pt-BR';
 }
-const copy=Object.freeze({locale:readLocale()});
+const holtzLocale=Object.freeze({locale:readLocale()});
 function t(value){
- if(typeof value!=='string'||copy.locale==='pt-BR')return value;
- const index=copy.locale==='en'?0:1;
+ if(typeof value!=='string'||holtzLocale.locale==='pt-BR')return value;
+ const index=holtzLocale.locale==='en'?0:1;
  if(Object.hasOwn(translations,value))return translations[value][index];
  const normalized=value.trim().replace(/\s+/g,' ');
  if(!normalized||!Object.hasOwn(translations,normalized))return value;
  return value.match(/^\s*/)[0]+translations[normalized][index]+value.match(/\s*$/)[0];
 }
 function applyLocale(){
- document.documentElement.lang=copy.locale;
+ document.documentElement.lang=holtzLocale.locale;
  // Freeze form values before translating their labels.
  document.querySelectorAll('option:not([value])').forEach(opt=>{opt.value=opt.textContent.trim()});
  document.title=t(document.title);
@@ -1935,10 +1935,10 @@ function applyLocale(){
  });
  document.querySelectorAll('meta[name="description"],meta[property="og:title"],meta[property="og:description"]').forEach(el=>{el.content=t(el.content)});
  const select=document.getElementById('localeSelect');
- select.value=copy.locale;
- try{localStorage.setItem('holtz.locale',copy.locale)}catch{}
+ select.value=holtzLocale.locale;
+ try{localStorage.setItem('holtz.locale',holtzLocale.locale)}catch{}
  select.addEventListener('change',()=>{
-  const next=select.value;if(!localeOptions.includes(next)||next===copy.locale)return;
+  const next=select.value;if(!localeOptions.includes(next)||next===holtzLocale.locale)return;
   const url=new URL(location.href);url.searchParams.set('lang',next);
   const active=document.querySelector('#navlinks a[aria-current="page"]');
   if(active)url.hash=active.hash;

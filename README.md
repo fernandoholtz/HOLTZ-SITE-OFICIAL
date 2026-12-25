@@ -1,6 +1,6 @@
 # holtz. — Estúdio digital independente
 
-Site comercial de Fernando Holtz Ventura. Versão de homologação v0.2, baseada no protótipo aprovado em 25/12/2026.
+Site comercial de Fernando Holtz Ventura. Versão de homologação v0.2.1, baseada no protótipo aprovado em 25/12/2026.
 
 ## Executar localmente
 
@@ -30,7 +30,7 @@ Acesse http://localhost:8000. Utilize HTTP local em vez de abrir o HTML via `fil
 
 No GitHub, abra **Settings → Pages**, selecione **Deploy from a branch**, branch `main` e pasta `/ (root)`, então salve. URL prevista: https://fernandoholtz.github.io/HOLTZ-SITE-OFICIAL/
 
-O Pages publica novos commits após o processamento do deploy; não é um servidor de *hot reload*. Aguarde a conclusão em **Actions**. Nesta fase, a página tem uma diretiva `noindex, nofollow`, que não impede o acesso direto nem garante sigilo.
+Os arquivos CSS e JavaScript usam uma versão no URL para evitar misturar recursos de releases diferentes. Ao alterar esses arquivos, atualize a versão no HTML. O Pages publica novos commits após o processamento do deploy; não é um servidor de *hot reload*. Aguarde a conclusão em **Actions**. Nesta fase, a página tem uma diretiva `noindex, nofollow`, que não impede o acesso direto nem garante sigilo.
 
 ## Validação
 

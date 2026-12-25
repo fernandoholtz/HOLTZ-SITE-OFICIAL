@@ -6,7 +6,7 @@ const source=fs.readFileSync(path.join(__dirname,'../assets/js/i18n.js'),'utf8')
 function run(query,stored,throws=false){
  const context=vm.createContext({URL,location:{href:'https://example.test/'+query},localStorage:{getItem(){if(throws)throw Error('storage disabled');return stored}}});
  vm.runInContext(source,context);
- return vm.runInContext('({locale:copy.locale,home:t("Início"),service:t("Site ou landing page"),invalid:t("Informe seu nome ou o nome da empresa."),unknown:t("custom text"),fragment:t("Prazo estimado: ")+t("1–2 semanas"),keys:Object.keys(translations).length})',context);
+ return vm.runInContext('({locale:holtzLocale.locale,home:t("Início"),service:t("Site ou landing page"),invalid:t("Informe seu nome ou o nome da empresa."),unknown:t("custom text"),fragment:t("Prazo estimado: ")+t("1–2 semanas"),keys:Object.keys(translations).length})',context);
 }
 assert.equal(run('',null).home,'Início');
 assert.equal(run('?lang=en','es').home,'Home');
