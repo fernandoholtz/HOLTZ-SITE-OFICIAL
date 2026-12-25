@@ -224,7 +224,8 @@ function drawCPU(s,size){
  const src=pixelsFor(assets[s.key]);
  const clouds=s.key==='earth'?pixelsFor(assets.clouds):null;
  const rings=s.conf.ring===1?pixelsFor(assets.rings):null;
- const frame=s.ctx.createImageData(size,size),out=frame.data;
+ const frame=s.frame?.width===size?s.frame:(s.frame=s.ctx.createImageData(size,size)),out=frame.data;
+ out.fill(0);
  const view=currentView(s),ct=Math.cos(view.tilt),st=Math.sin(view.tilt),cp=Math.cos(view.pitch),sp=Math.sin(view.pitch),scale=view.scale,flat=view.flat;
  const open=view.opening,rny=Math.sqrt(1-open*open),lightLen=Math.hypot(.63,.43,.65),lx=-.63/lightLen,ly=.43/lightLen,lz=.65/lightLen,
   lex=ct*lx+st*ly,ley=-st*lx+ct*ly,den=ley*rny+lz*open;
@@ -301,12 +302,15 @@ function paint(s){
  return true;
 }
 let raf=0,last=0;
-const isOrbit=()=>document.documentElement.dataset.motion==='orbit'&&!document.hidden;
+const dialogOpen=()=>document.documentElement.dataset.dialogOpen==='true';
+const isOrbit=()=>document.documentElement.dataset.motion==='orbit'&&!document.hidden&&!dialogOpen();
 function tick(t){
  raf=0;
+ if(dialogOpen()){last=0;return}
  const auto=isOrbit();
- const interval=gl&&!gpuFailed?33:108;
- const dt=last?Math.min((t-last)/1000,.14):.033;
+ const dragging=states.some(s=>s.visible&&s.drag);
+ const interval=gl&&!gpuFailed?33:(dragging?75:160);
+ const dt=last?Math.min((t-last)/1000,.25):.033;
  if(t-last>=interval||!last){
   last=t;
   for(const s of states){
@@ -321,9 +325,9 @@ function tick(t){
    }
   }
  }
- if(states.some(s=>s.visible&&(auto||(s.dirty&&ready(s)))))wake();
+ if(states.some(s=>s.visible&&ready(s)&&(auto||s.dirty)))wake();
 }
-function wake(){if(!raf&&!document.hidden)raf=requestAnimationFrame(tick)}
+function wake(){if(!raf&&!document.hidden&&!dialogOpen())raf=requestAnimationFrame(tick)}
 function ensure(s){load(s.key);if(s.key==='earth')load('clouds');if(s.conf.ring===1)load('rings');s.dirty=true;wake()}
 const observer='IntersectionObserver'in window?new IntersectionObserver(entries=>{
  for(const e of entries){const s=states.find(i=>i.fig===e.target);s.visible=e.isIntersecting;if(s.visible)ensure(s)}
@@ -361,6 +365,6 @@ for(const s of states){
 }
 if('ResizeObserver'in window){const ro=new ResizeObserver(()=>{for(const s of states)if(s.visible)s.dirty=true;wake()});states.forEach(s=>ro.observe(s.fig))}
 else window.addEventListener('resize',()=>{for(const s of states)s.dirty=true;wake()});
-new MutationObserver(()=>{for(const s of states)if(s.visible)s.dirty=true;wake()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-motion']});
+new MutationObserver(()=>{for(const s of states)if(s.visible)s.dirty=true;wake()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-motion','data-dialog-open']});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;last=0}else{states.forEach(s=>s.dirty=true);wake()}});
 })();

@@ -1,6 +1,6 @@
 # holtz. — Estúdio digital independente
 
-Site comercial de Fernando Holtz Ventura. Primeira versão de homologação (v0.1), baseada no protótipo aprovado em 25/12/2026.
+Site comercial de Fernando Holtz Ventura. Versão de homologação v0.2, baseada no protótipo aprovado em 25/12/2026.
 
 ## Executar localmente
 
@@ -17,11 +17,13 @@ Acesse http://localhost:8000. Utilize HTTP local em vez de abrir o HTML via `fil
 - `index.html`: seções, navegação, conteúdo comercial e diálogos.
 - `assets/css/site.css`: estilos responsivos, identidade, planetas e animações.
 - `assets/css/no-script.css`: navegação legível sem JavaScript.
+- `assets/js/i18n.js`: catálogo local PT-BR, EN e ES; seletor e links compartilháveis com `?lang=en` ou `?lang=es`.
 - `assets/js/site.js`: navegação, filtros, preços de referência, meteoros, demos, briefing e contatos.
 - `assets/js/planets.js`: projeção esférica interativa, WebGL e alternativa Canvas 2D.
 - `assets/planets/`: texturas locais, carregadas conforme a visibilidade dos planetas.
 - `assets/images/`: retrato, campo estelar e favicon aprovados.
 - `tests/check.py`: verificação de integridade dos recursos, navegação e seções.
+- `tests/i18n.cjs`: testes unitários do seletor, mensagens e fallback de idioma.
 - `tests/smoke.cjs`: roteiro automatizado de testes de navegador.
 
 ## Homologação no GitHub Pages
@@ -34,6 +36,8 @@ O Pages publica novos commits após o processamento do deploy; não é um servid
 
 ```sh
 python3 tests/check.py
+node --check assets/js/i18n.js
+node tests/i18n.cjs
 node --check assets/js/site.js
 node --check assets/js/planets.js
 ```
@@ -52,10 +56,14 @@ Use BASE_URL para testar uma URL diferente. Os dados das demonstrações são il
 
 - Revisar preços de referência, escopo, canais de contato e textos legais.
 - Validar o comportamento em dispositivos e navegadores reais, incluindo WebGL e Canvas 2D.
-- Completar a localização EN/ES (esta versão é PT-BR).
+- Revisar a localização EN/ES com falantes nativos e validar as mensagens comerciais nos três idiomas.
 - Definir domínio, imagem de compartilhamento, indexação e políticas finais de publicação.
 - Não incluir credenciais, tokens, segredos, dados privados ou chaves no repositório público. Não há back-end de atendimento, autenticação ou pagamentos nesta versão.
 
 ## Créditos e uso
 
 Texturas baseadas nos materiais indicados no rodapé do protótipo: [Solar System Scope](https://ssi.solarsystemscope.com/textures/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) e [NASA/ESA Hubble, OPAL 2015 (mapa de Júpiter)](https://science.nasa.gov/svs/hubble-maps-jupiter-in-4k-ultra-hd/). Texturas adaptadas para projeção e visualização; cores, distâncias e velocidades são ilustrativas. O retrato e a identidade visual pertencem ao projeto. Nenhuma licença geral de redistribuição do código foi concedida.
+
+## Próxima fase: atendimento assistido
+
+A proposta de arquitetura, limites e proteção da chave está em [docs/atendimento-ia.md](docs/atendimento-ia.md). Nenhuma chave ou serviço de IA foi ativado nesta versão.

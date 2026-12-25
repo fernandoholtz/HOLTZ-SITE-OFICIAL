@@ -654,3 +654,10 @@ html[data-motion="paused"] .planet-canvas,html[data-motion="calm"] .planet-canva
 @media(max-width:350px){.contact-profile{grid-template-columns:78px minmax(0,1fr);gap:11px}.contact-profile h3{font-size:18px}.contact-profile .profile-role,.contact-profile .profile-short{font-size:12px}}
 /* Interpolação suave da deriva também no renderizador Canvas de contingência. */
 html[data-motion="orbit"] .planet-canvas[data-renderer="canvas"]:not(.dragging){transition:opacity .45s ease,transform .12s linear}
+
+/* Seletor de idioma, integrado à navegação compacta. */
+.locale-select{min-height:44px;max-width:74px;padding:8px 10px;background:#101a24;color:var(--ink);border:1px solid #ffffff2a;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer}
+.locale-select:hover{border-color:var(--active-accent)}
+@media(max-width:380px){.header .actions{gap:5px}.locale-select{max-width:60px;padding-inline:5px}.menu-toggle{padding-inline:8px}.brand{font-size:24px}}
+html[data-dialog-open="true"] .grain{display:none}
+html[data-dialog-open="true"] .world-globe canvas{transition:none!important}
