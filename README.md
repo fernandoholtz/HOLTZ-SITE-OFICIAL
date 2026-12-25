@@ -1,0 +1,61 @@
+# holtz. — Estúdio digital independente
+
+Site comercial de Fernando Holtz Ventura. Primeira versão de homologação (v0.1), baseada no protótipo aprovado em 25/12/2026.
+
+## Executar localmente
+
+O site é estático, sem compilação, servidor de aplicação ou banco de dados. Na raiz do repositório:
+
+```sh
+python3 -m http.server 8000
+```
+
+Acesse http://localhost:8000. Utilize HTTP local em vez de abrir o HTML via `file://`: as texturas são recursos separados.
+
+## Estrutura
+
+- `index.html`: seções, navegação, conteúdo comercial e diálogos.
+- `assets/css/site.css`: estilos responsivos, identidade, planetas e animações.
+- `assets/css/no-script.css`: navegação legível sem JavaScript.
+- `assets/js/site.js`: navegação, filtros, preços de referência, meteoros, demos, briefing e contatos.
+- `assets/js/planets.js`: projeção esférica interativa, WebGL e alternativa Canvas 2D.
+- `assets/planets/`: texturas locais, carregadas conforme a visibilidade dos planetas.
+- `assets/images/`: retrato, campo estelar e favicon aprovados.
+- `tests/check.py`: verificação de integridade dos recursos, navegação e seções.
+- `tests/smoke.cjs`: roteiro automatizado de testes de navegador.
+
+## Homologação no GitHub Pages
+
+No GitHub, abra **Settings → Pages**, selecione **Deploy from a branch**, branch `main` e pasta `/ (root)`, então salve. URL prevista: https://fernandoholtz.github.io/HOLTZ-SITE-OFICIAL/
+
+O Pages publica novos commits após o processamento do deploy; não é um servidor de *hot reload*. Aguarde a conclusão em **Actions**. Nesta fase, a página tem uma diretiva `noindex, nofollow`, que não impede o acesso direto nem garante sigilo.
+
+## Validação
+
+```sh
+python3 tests/check.py
+node --check assets/js/site.js
+node --check assets/js/planets.js
+```
+
+Teste opcional em Chromium (em um clone local, com o servidor em execução):
+
+```sh
+npm install --no-save playwright
+npx playwright install chromium
+node tests/smoke.cjs
+```
+
+Use BASE_URL para testar uma URL diferente. Os dados das demonstrações são ilustrativos; nenhum pedido, reserva, pagamento ou requisição de API real é efetuado. O briefing é produzido no navegador e só sai dele quando o visitante decide compartilhar por e-mail. Os links de contato existentes no protótipo foram mantidos.
+
+## Antes do lançamento comercial
+
+- Revisar preços de referência, escopo, canais de contato e textos legais.
+- Validar o comportamento em dispositivos e navegadores reais, incluindo WebGL e Canvas 2D.
+- Completar a localização EN/ES (esta versão é PT-BR).
+- Definir domínio, imagem de compartilhamento, indexação e políticas finais de publicação.
+- Não incluir credenciais, tokens, segredos, dados privados ou chaves no repositório público. Não há back-end de atendimento, autenticação ou pagamentos nesta versão.
+
+## Créditos e uso
+
+Texturas baseadas nos materiais indicados no rodapé do protótipo: [Solar System Scope](https://ssi.solarsystemscope.com/textures/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) e [NASA/ESA Hubble, OPAL 2015 (mapa de Júpiter)](https://science.nasa.gov/svs/hubble-maps-jupiter-in-4k-ultra-hd/). Texturas adaptadas para projeção e visualização; cores, distâncias e velocidades são ilustrativas. O retrato e a identidade visual pertencem ao projeto. Nenhuma licença geral de redistribuição do código foi concedida.
