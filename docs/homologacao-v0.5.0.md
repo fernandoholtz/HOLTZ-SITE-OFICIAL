@@ -36,6 +36,22 @@ Referências oficiais:
 - Testes acrescentados: axe WCAG 2.x A/AA (não substitui auditoria humana ou certificação WCAG), rede móvel simulada em Chromium (150 ms, 200 kB/s, CPU 4×; FCP, LCP, CLS e tamanho de recursos), WebKit/iPhone simulado e Firefox em viewport móvel. Resultados em GitHub Actions. São simulações, não medição em aparelho físico ou dados de usuários reais.
 - O catálogo de 12 planos, valores, prazos e respostas comerciais permanece sem alterações de preço; consultar [relatório de 124 Q&As](homologacao-v0.4.0.md). A aprovação comercial não pode ser inferida de um pedido de atualização técnica.
 
+### Resultados verificados em 25/12/2026
+A execução [51864057236 — Homologação técnica](https://github.com/fernandoholtz/HOLTZ-SITE-OFICIAL/actions/runs/51864057236) terminou com **sucesso**. As 164 verificações do assistente, 9 geometrias de teclado e transições e seis tamanhos móveis passaram. Chromium, WebKit / iPhone 15 emulado e Firefox aprovaram os fluxos de navegação, chat, privacidade e briefing. O teste de segurança aprovou CSP, ausência de chamadas externas, armazenamento, redação de padrões, entradas HTML como texto e limpeza local.
+
+Axe auditou página, chat, privacidade e briefing nos três idiomas (12 auditorias): **0 violações automatizadas**, com 2 verificações por auditoria marcadas para análise manual. Não é uma declaração de conformidade WCAG completa.
+
+| Métrica de uma execução móvel simulada (rede 200 kB/s, latência 150 ms, CPU 4×) | Resultado |
+|---|---:|
+| First Contentful Paint | 2,396 s |
+| Largest Contentful Paint observado | 2,396 s |
+| Cumulative Layout Shift observado | 0,00034 |
+| Transferência inicial de recursos (sem HTML) | 643.619 bytes |
+| Chamadas de recursos externos | 0 |
+| Fontes WOFF2 carregadas | 4/4 |
+
+O desempenho é uma medição de laboratório de uma execução, não uma promessa de velocidade, teste físico ou dados de campo. A página publicada 0.5.0 foi também aberta manualmente no navegador remoto, e o botão de limpeza retornou confirmação de dados locais apagados.
+
 ## 3. Roteiro físico (Fernando ou testador autorizado)
 
 Em cada navegador: S25 Ultra Samsung Internet + Chrome; Android menor Chrome; iPhone Safari. Registrar aparelho, versão do SO, navegador, rede, idioma, resultado e print/vídeo quando falhar. Repetir em vertical/horizontal e conexão móvel.
