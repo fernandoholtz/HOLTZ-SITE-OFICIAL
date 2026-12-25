@@ -33,7 +33,7 @@ const url = process.env.BASE_URL || 'http://localhost:8000/';
     await page.locator('#briefForm button[type=submit]').click();
     assert(await page.locator('#briefResult').isVisible());
     assert.match(await page.locator('#briefPreview').innerText(),/Teste local/);
-    await page.locator('#briefDialog [data-close]').click();
+    await page.locator('#briefDialog [data-close]').first().click();
     await page.locator('#menuToggle').click();
     await page.locator('#motionSelect').selectOption('paused');
     await page.locator('#menuToggle').click();

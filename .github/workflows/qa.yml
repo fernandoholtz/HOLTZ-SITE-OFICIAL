@@ -29,6 +29,11 @@ jobs:
         run: |
           python3 -m http.server 8000 > /tmp/holtz-test-server.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
-          BASE_URL=http://127.0.0.1:8000/ node tests/smoke.cjs
-          BASE_URL=http://127.0.0.1:8000/ node tests/chat-smoke.cjs
-          BASE_URL=http://127.0.0.1:8000/ node tests/mobile.cjs
+          export BASE_URL=http://127.0.0.1:8000/
+          status=0
+          for test in tests/smoke.cjs tests/chat-smoke.cjs tests/mobile.cjs; do
+            echo "::group::$test"
+            node "$test" || status=1
+            echo "::endgroup::"
+          done
+          exit "$status"
