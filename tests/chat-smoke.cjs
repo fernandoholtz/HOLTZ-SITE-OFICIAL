@@ -32,9 +32,35 @@ const url=process.env.BASE_URL||'http://localhost:8000/';
   await page.locator('#chatClose').click();
   const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
   mobile.on('pageerror',e=>errors.push(e.message));
+  // Real mobile keyboards are not available in headless Chromium. Simulate their observable
+  // geometry (visual viewport shrink/pan) while retaining actual DOM and CSS layout.
+  await mobile.addInitScript(()=>{
+   const visual=new EventTarget();visual.height=innerHeight;visual.offsetTop=0;
+   Object.defineProperty(window,'visualViewport',{configurable:true,value:visual});
+   window.testKeyboard=(height,top=0)=>{visual.height=height;visual.offsetTop=top;visual.dispatchEvent(new Event('resize'));visual.dispatchEvent(new Event('scroll'))};
+  });
   await mobile.goto(new URL('?lang=es',url).href,{waitUntil:'domcontentloaded'});
   await mobile.locator('#chatLauncher').click();assert.match(await mobile.locator('#chatTitle').innerText(),/Asistente/);
+  assert.equal(await mobile.evaluate(()=>document.activeElement.id),'holtzChat','Opening a touch chat must not summon the keyboard');
   assert.equal(await mobile.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  const fit=async(height,top=0)=>{
+   await mobile.evaluate(([h,t])=>window.testKeyboard(h,t),[height,top]);
+   await mobile.waitForFunction(h=>document.getElementById('holtzChat').style.getPropertyValue('--chat-viewport-height')===h+'px',height);
+   const bounds=await mobile.evaluate(()=>{
+    const rect=id=>{const r=document.getElementById(id).getBoundingClientRect();return {top:r.top,bottom:r.bottom,height:r.height}};
+    return {panel:rect('holtzChat'),input:rect('chatInput'),send:rect('chatSend'),log:rect('chatLog')};
+   });
+   assert(bounds.panel.top>=top-1&&bounds.panel.bottom<=top+height+1,JSON.stringify(bounds));
+   for(const key of ['input','send'])assert(bounds[key].top>=top&&bounds[key].bottom<=top+height+1&&bounds[key].height>=40,key+' obscured: '+JSON.stringify(bounds));
+   assert(bounds.log.height>0,'Conversation remains scrollable');
+  };
+  await mobile.locator('#chatInput').click();await fit(485);await fit(365,65);
+  await mobile.locator('#chatInput').fill('¿Cuánto cuesta una landing page?');await mobile.locator('#chatSend').click();
+  assert.match(await mobile.locator('#chatLog .chat-bot').last().innerText(),/390/);
+  await fit(844); // Keyboard closes: full space restored.
+  await mobile.setViewportSize({width:844,height:390});await fit(190); // Landscape with keyboard.
+  await mobile.setViewportSize({width:412,height:915});await fit(515); // Large Android viewport.
+  await mobile.locator('#chatClose').click();assert(await mobile.locator('#chatLauncher').isVisible());
   assert.deepEqual(errors,[]);
   console.log('OK: chat, privacy, bounded local conversation, optional handoff and mobile layout.');
  }finally{await browser.close()}

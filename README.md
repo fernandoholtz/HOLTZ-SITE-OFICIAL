@@ -1,6 +1,6 @@
 # holtz. — Estúdio digital independente
 
-Site comercial de Fernando Holtz Ventura. Versão de homologação v0.3.0, baseada no protótipo aprovado em 25/12/2026.
+Site comercial de Fernando Holtz Ventura. Versão de homologação v0.3.1, baseada no protótipo aprovado em 25/12/2026.
 
 ## Executar localmente
 
@@ -21,12 +21,14 @@ Acesse http://localhost:8000. Utilize HTTP local em vez de abrir o HTML via `fil
 - `assets/js/site.js`: navegação, filtros, preços de referência, meteoros, demos, briefing e contatos.
 - `assets/js/chat-engine.js`: motor local de classificação de intenções, com respostas comerciais aprovadas e preços do catálogo do site.
 - `assets/js/chat.js` e `assets/css/chat.css`: atendimento lateral, três idiomas e contato humano voluntário.
+- `assets/js/chat-viewport.js`: acompanha a área visível (VisualViewport) durante a digitação móvel e mantém o campo de envio acessível.
 - `assets/js/planets.js`: projeção esférica interativa, WebGL e alternativa Canvas 2D.
 - `assets/planets/`: texturas locais, carregadas conforme a visibilidade dos planetas.
 - `assets/images/`: retrato, campo estelar e favicon aprovados.
 - `tests/check.py`: verificação de integridade dos recursos, navegação e seções.
 - `tests/chat.cjs`: testes unitários de perguntas, contexto, privacidade e tentativas de manipulação.
-- `tests/chat-smoke.cjs`: testes de interface do assistente.
+- `tests/chat-viewport.cjs`: testes de dimensões, rotação, teclado virtual e fallback.
+- `tests/chat-smoke.cjs`: testes de interface do assistente, incluindo simulação de teclado.
 - `tests/i18n.cjs`: testes unitários do seletor, mensagens e fallback de idioma.
 - `tests/smoke.cjs`: roteiro automatizado de testes de navegador.
 
@@ -43,6 +45,7 @@ python3 tests/check.py
 node --check assets/js/i18n.js
 node tests/i18n.cjs
 node tests/chat.cjs
+node tests/chat-viewport.cjs
 node --check assets/js/site.js
 node --check assets/js/planets.js
 ```

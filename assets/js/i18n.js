@@ -833,6 +833,10 @@ const translations=Object.freeze({
   "Hide points of light",
   "Ocultar puntos de luz"
  ],
+ "Chat ajustado à área visível acima do teclado em celulares.": [
+  "Chat adjusts to the visible area above the keyboard on phones.",
+  "El chat se adapta al espacio visible sobre el teclado en móviles."
+ ],
  "O que mudou": [
   "What's new",
   "Novedades"

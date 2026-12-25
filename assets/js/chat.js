@@ -35,6 +35,10 @@
  };
  const textOf=key=>L(ui[key]);
  const panel=$chat('holtzChat'),launcher=$chat('chatLauncher'),log=$chat('chatLog'),form=$chat('chatForm'),input=$chat('chatInput'),quick=$chat('chatQuick'),handoff=$chat('chatHandoff'),body=$chat('chatBody'),handoffInput=$chat('chatHandoffText');
+ const viewport=typeof HoltzChatViewport==='undefined'?null:HoltzChatViewport.attach(window,panel,log,handoff,handoffInput);
+ const isTouch=()=>window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+ // Opening the chat on a phone should not summon the keyboard before the visitor wants to type.
+ const focusEditor=(editor,typing=false)=>(typing||!isTouch()?editor:panel).focus({preventScroll:true});
  const setText=(id,key)=>{$chat(id).textContent=textOf(key)};
  function attr(id,name,key){$chat(id).setAttribute(name,textOf(key))}
  setText('chatLauncherLabel','launch');setText('chatTitle','title');setText('chatSubtitle','subtitle');
@@ -67,13 +71,13 @@
   }
   if(!quick.childElementCount)quick.hidden=true;else quick.hidden=false;
  }
- function send(value){
+ function send(value,typing=false){
   const raw=String(value??'').trim();if(!raw)return;
   // Raw input never reaches innerHTML, attributes, markup, network requests or a model.
   const response=engine.respond(raw);
   message(response.redact?textOf('redacted'):raw.slice(0,400),'user');
   message(response.text,'bot');input.value='';
-  actionButtons(response.action);input.focus({preventScroll:true});
+  actionButtons(response.action);focusEditor(input,typing);viewport?.schedule();
  }
  function reset(){
   engine.reset();log.replaceChildren();input.value='';handoffInput.value='';
@@ -90,25 +94,27 @@
  function openHandoff(){
   body.hidden=true;form.hidden=true;handoff.hidden=false;
   handoffInput.value=textOf('contactGeneric')+(engine.topic()?'\n'+textOf('projectType')+engine.topic(): '');
-  updateHandoffLinks();handoffInput.focus({preventScroll:true});
+  updateHandoffLinks();focusEditor(handoffInput);viewport?.schedule();
  }
  function back(){
-  handoff.hidden=true;body.hidden=false;form.hidden=false;input.focus({preventScroll:true});log.scrollTop=log.scrollHeight;
+  handoff.hidden=true;body.hidden=false;form.hidden=false;focusEditor(input);log.scrollTop=log.scrollHeight;viewport?.schedule();
  }
  function openChat(){
   launcher.hidden=true;launcher.setAttribute('aria-expanded','true');panel.hidden=false;
-  (handoff.hidden?input:handoffInput).focus({preventScroll:true});log.scrollTop=log.scrollHeight;
+  viewport?.open();focusEditor(handoff.hidden?input:handoffInput);log.scrollTop=log.scrollHeight;
  }
  function closeChat(focus=true){
-  panel.hidden=true;launcher.hidden=false;launcher.setAttribute('aria-expanded','false');if(focus)launcher.focus({preventScroll:true});
+  panel.hidden=true;viewport?.close();launcher.hidden=false;launcher.setAttribute('aria-expanded','false');if(focus)launcher.focus({preventScroll:true});
  }
  launcher.addEventListener('click',openChat);
  $chat('chatClose').addEventListener('click',()=>closeChat());
- $chat('chatReset').addEventListener('click',()=>{reset();input.focus({preventScroll:true})});
+ $chat('chatReset').addEventListener('click',()=>{reset();focusEditor(input);viewport?.schedule()});
  $chat('chatHuman').addEventListener('click',openHandoff);
  $chat('chatBack').addEventListener('click',back);
  handoffInput.addEventListener('input',updateHandoffLinks);
- form.addEventListener('submit',event=>{event.preventDefault();send(input.value)});
+ // Preserve input focus while tapping Send, so the keyboard need not close/reopen between messages.
+ $chat('chatSend').addEventListener('pointerdown',event=>{if(document.activeElement===input&&event.isPrimary)event.preventDefault()});
+ form.addEventListener('submit',event=>{event.preventDefault();send(input.value,true)});
  panel.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();closeChat()}});
  reset();launcher.hidden=false;
 })();
