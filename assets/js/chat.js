@@ -4,11 +4,12 @@
 'use strict';
 (function(){
  if(typeof HoltzChatEngine==='undefined'||typeof pricing==='undefined'||typeof studio==='undefined'||typeof holtzLocale==='undefined')return;
- const locale=holtzLocale.locale,idx=['pt-BR','en','es'].indexOf(locale),L=values=>values[Math.max(0,idx)];
+ const locale=holtzLocale.locale, L=values=>values[Math.max(0,['pt-BR','en','es'].indexOf(engine.locale()))];
  const $chat=id=>document.getElementById(id);
- const engine=HoltzChatEngine.create({locale,catalog:pricing,translate:t,format:money,maintenancePrice:Number(document.querySelector('.maintenance')?.dataset.maintenancePrice)||99});
+ const engine=HoltzChatEngine.create({locale,catalog:pricing,translate:t,maintenancePrice:Number(document.querySelector('.maintenance')?.dataset.maintenancePrice)||99});
  const ui={
   launch:['Conversar','Chat','Conversar'],
+  lang:['Idioma da conversa','Chat language','Idioma del chat'],
   title:['Assistente holtz.','holtz. assistant','Asistente holtz.'],
   subtitle:['Atendimento automatizado · sem IA generativa','Automated service · no generative AI','Atención automatizada · sin IA generativa'],
   close:['Fechar chat','Close chat','Cerrar chat'],
@@ -41,15 +42,19 @@
  const focusEditor=(editor,typing=false)=>(typing||!isTouch()?editor:panel).focus({preventScroll:true});
  const setText=(id,key)=>{$chat(id).textContent=textOf(key)};
  function attr(id,name,key){$chat(id).setAttribute(name,textOf(key))}
+ function syncLanguage(){
+ panel.lang=engine.locale();$chat('chatLocale').value=engine.locale();attr('chatLocale','aria-label','lang');attr('chatLocale','title','lang');
  setText('chatLauncherLabel','launch');setText('chatTitle','title');setText('chatSubtitle','subtitle');
  attr('chatClose','aria-label','close');attr('chatClose','title','close');attr('chatReset','aria-label','reset');attr('chatReset','title','reset');
  attr('chatInput','placeholder','input');attr('chatInput','aria-label','input');attr('chatSend','aria-label','send');attr('chatSend','title','send');
  setText('chatPrivacy','privacy');setText('chatFooter','footer');setText('chatHuman','human');
  setText('chatHandoffTitle','handoffTitle');setText('chatHandoffInfo','handoffText');attr('chatHandoffText','aria-label','handoffPlaceholder');attr('chatHandoffText','placeholder','handoffPlaceholder');
  setText('chatWhatsApp','whatsapp');setText('chatEmail','email');setText('chatBack','back');
+ }
+ syncLanguage();
  function safeElement(tag,className,label){const element=document.createElement(tag);if(className)element.className=className;if(label!==undefined)element.textContent=label;return element}
  function message(text,kind){
-  const row=safeElement('div','chat-message chat-'+kind,text);log.append(row);
+  const row=safeElement('div','chat-message chat-'+kind,text);if(kind==='bot')row.lang=engine.locale();log.append(row);
   // Memory is bounded. We never persist transcripts in browser storage.
   while(log.children.length>40)log.firstElementChild.remove();
   log.scrollTop=log.scrollHeight;
@@ -74,10 +79,11 @@
  function send(value,typing=false){
   const raw=String(value??'').trim();if(!raw)return;
   // Raw input never reaches innerHTML, attributes, markup, network requests or a model.
-  const response=engine.respond(raw);
+  const previous=engine.locale(),response=engine.respond(raw);
+  if(previous!==engine.locale())syncLanguage();
   message(response.redact?textOf('redacted'):raw.slice(0,400),'user');
   message(response.text,'bot');input.value='';
-  actionButtons(response.action);focusEditor(input,typing);viewport?.schedule();
+  actionButtons(response.action);if(previous!==engine.locale()&&!response.action){showQuick();quick.hidden=false}focusEditor(input,typing);viewport?.schedule();
  }
  function reset(){
   engine.reset();log.replaceChildren();input.value='';handoffInput.value='';
@@ -100,13 +106,19 @@
   handoff.hidden=true;body.hidden=false;form.hidden=false;focusEditor(input);log.scrollTop=log.scrollHeight;viewport?.schedule();
  }
  function openChat(){
-  launcher.hidden=true;launcher.setAttribute('aria-expanded','true');panel.hidden=false;
+  if(typeof closeMenu==='function')closeMenu();
+  launcher.hidden=true;launcher.setAttribute('aria-expanded','true');panel.hidden=false;document.documentElement.dataset.chatOpen='true';if(typeof refreshScene==='function')refreshScene();
   viewport?.open();focusEditor(handoff.hidden?input:handoffInput);log.scrollTop=log.scrollHeight;
  }
  function closeChat(focus=true){
-  panel.hidden=true;viewport?.close();launcher.hidden=false;launcher.setAttribute('aria-expanded','false');if(focus)launcher.focus({preventScroll:true});
+  panel.hidden=true;viewport?.close();delete document.documentElement.dataset.chatOpen;if(typeof refreshScene==='function')refreshScene();launcher.hidden=false;launcher.setAttribute('aria-expanded','false');if(focus)launcher.focus({preventScroll:true});
  }
  launcher.addEventListener('click',openChat);
+ $chat('menuToggle').addEventListener('click',()=>{if(!panel.hidden&&$chat('menuToggle').getAttribute('aria-expanded')==='true')closeChat(false)});
+ $chat('chatLocale').addEventListener('change',e=>{
+  engine.setLocale(e.currentTarget.value);syncLanguage();showQuick();quick.hidden=false;
+  message(engine.welcome(),'bot');if(!handoff.hidden)updateHandoffLinks();viewport?.schedule();
+ });
  $chat('chatClose').addEventListener('click',()=>closeChat());
  $chat('chatReset').addEventListener('click',()=>{reset();focusEditor(input);viewport?.schedule()});
  $chat('chatHuman').addEventListener('click',openHandoff);

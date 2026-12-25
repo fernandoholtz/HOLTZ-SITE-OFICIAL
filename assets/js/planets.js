@@ -149,6 +149,7 @@ void main(){
  gl_FragColor=col;
 }
 `;
+const touchDevice=matchMedia('(pointer: coarse)');
 const gpuCanvas=document.createElement('canvas');
 let gl=null, program=null, uniforms={},gpuFailed=false;
 function makeGPU(){
@@ -197,7 +198,7 @@ function load(name){
 function ready(s){return assets[s.key]?.loaded&&(s.conf.ring!==1||assets.rings?.loaded)&&(s.key!=='earth'||assets.clouds?.loaded)}
 function dimensions(s){
  const rect=s.canvas.getBoundingClientRect();
- const target=gl&&!gpuFailed?Math.min(780,Math.max(240,Math.round(Math.min(rect.width,rect.height)*Math.min(1.5,devicePixelRatio||1)))):Math.min(280,Math.max(160,Math.round(Math.min(rect.width,rect.height))));
+ const target=gl&&!gpuFailed?Math.min(touchDevice.matches?520:780,Math.max(200,Math.round(Math.min(rect.width,rect.height)*Math.min(touchDevice.matches?1.25:1.5,devicePixelRatio||1)))):Math.min(touchDevice.matches?210:280,Math.max(140,Math.round(Math.min(rect.width,rect.height))));
  if(s.canvas.width!==target||s.canvas.height!==target){s.canvas.width=target;s.canvas.height=target;s.dirty=true}
  return target;
 }
@@ -302,14 +303,14 @@ function paint(s){
  return true;
 }
 let raf=0,last=0;
-const dialogOpen=()=>document.documentElement.dataset.dialogOpen==='true';
+const dialogOpen=()=>['dialogOpen','chatOpen','menuOpen'].some(key=>document.documentElement.dataset[key]==='true');
 const isOrbit=()=>document.documentElement.dataset.motion==='orbit'&&!document.hidden&&!dialogOpen();
 function tick(t){
  raf=0;
  if(dialogOpen()){last=0;return}
  const auto=isOrbit();
  const dragging=states.some(s=>s.visible&&s.drag);
- const interval=gl&&!gpuFailed?33:(dragging?75:160);
+ const interval=gl&&!gpuFailed?(touchDevice.matches?42:33):(dragging?85:touchDevice.matches?200:160);
  const dt=last?Math.min((t-last)/1000,.25):.033;
  if(t-last>=interval||!last){
   last=t;
@@ -338,7 +339,7 @@ for(const s of states){
  const {canvas,fig}=s;
  if(observer)observer.observe(fig);else{s.visible=true;ensure(s)}
  canvas.addEventListener('pointerdown',e=>{
-  if(e.button!==0&&e.pointerType==='mouse')return;
+  if(!e.isPrimary||(e.button!==0&&e.pointerType==='mouse'))return;
   s.drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.classList.add('dragging');
   try{canvas.setPointerCapture(e.pointerId)}catch{}
  });
@@ -365,6 +366,6 @@ for(const s of states){
 }
 if('ResizeObserver'in window){const ro=new ResizeObserver(()=>{for(const s of states)if(s.visible)s.dirty=true;wake()});states.forEach(s=>ro.observe(s.fig))}
 else window.addEventListener('resize',()=>{for(const s of states)s.dirty=true;wake()});
-new MutationObserver(()=>{for(const s of states)if(s.visible)s.dirty=true;wake()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-motion','data-dialog-open']});
+new MutationObserver(()=>{for(const s of states)if(s.visible)s.dirty=true;wake()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-motion','data-dialog-open','data-chat-open','data-menu-open']});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;last=0}else{states.forEach(s=>s.dirty=true);wake()}});
 })();

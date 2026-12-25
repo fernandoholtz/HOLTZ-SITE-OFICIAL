@@ -14,6 +14,8 @@ const contactMessage='Olá, Fernando! Conheci a holtz. e gostaria de conversar s
 const mailLink=(subject,body)=>'mailto:'+studio.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 const whatsappLink=()=> 'https://wa.me/'+studio.whatsapp+'?text='+encodeURIComponent(t(contactMessage));
 const prefersReduced=matchMedia('(prefers-reduced-motion: reduce)');
+const coarsePointer=matchMedia('(pointer: coarse)');
+const overlayOpen=()=>['dialogOpen','chatOpen','menuOpen'].some(key=>root.dataset[key]==='true');
 
 /* M1. Movimento */
 let motion=prefersReduced.matches?'calm':'orbit',motionExplicit=false;
@@ -50,7 +52,7 @@ let meteorElapsed=0,meteorLastTick=null,meteorPlan=[],meteorCursor=0;
 function resizeScene(){
  if(!ctx||motion==='paused'||document.hidden)return;
  sceneWidth=innerWidth;sceneHeight=innerHeight;
- const dpr=Math.min(devicePixelRatio||1,1.5);
+ const dpr=Math.min(devicePixelRatio||1,coarsePointer.matches?1.25:1.5);
  canvas.width=Math.round(sceneWidth*dpr);canvas.height=Math.round(sceneHeight*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
  meteorCanvas.width=canvas.width;meteorCanvas.height=canvas.height;meteorCtx?.setTransform(dpr,0,0,dpr,0,0);
  const count=Math.round(Math.min(255,sceneWidth*sceneHeight/6500+52)*(sceneWidth<=760?.7:1));
@@ -174,8 +176,8 @@ function drawMeteors(t,animate){
 function stopScene(){if(sceneFrame)cancelAnimationFrame(sceneFrame);sceneFrame=0;pauseMeteors();meteorCtx?.clearRect(0,0,sceneWidth,sceneHeight)}
 function sceneTick(t){
  sceneFrame=0;
- if(motion!=='orbit'||document.hidden||!starsVisible||root.dataset.dialogOpen==='true')return;
- if(t-lastDraw>=1000/30){
+ if(motion!=='orbit'||document.hidden||!starsVisible||overlayOpen())return;
+ if(t-lastDraw>=1000/(coarsePointer.matches?24:30)){
   lastDraw=t;drawScene(t,true);
   if(sunPointer){root.style.setProperty('--sun-x',sunPointer.x+'px');root.style.setProperty('--sun-y',sunPointer.y+'px');sunPointer=null}
  }
@@ -183,7 +185,7 @@ function sceneTick(t){
 }
 function refreshScene(){
  stopScene();
- if(!starsVisible||document.hidden||motion==='paused'||root.dataset.dialogOpen==='true')return;
+ if(!starsVisible||document.hidden||motion==='paused'||overlayOpen())return;
  if(motion==='orbit'){lastDraw=0;sceneFrame=requestAnimationFrame(sceneTick)}
  else drawScene(performance.now(),false);
 }
@@ -238,7 +240,7 @@ function revealAll(){
  revealItems.forEach(el=>{el.classList.add('revealed');el.classList.remove('reveal-ready');el.style.removeProperty('will-change')});
 }
 function initReveals(){
- if(motion!=='orbit'||!('IntersectionObserver'in window)){revealAll();return}
+ if(motion!=='orbit'||coarsePointer.matches||!('IntersectionObserver'in window)){revealAll();return}
  revealObserver=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
    if(!entry.isIntersecting)return;
@@ -254,7 +256,7 @@ function updateScroll(){
  const y=Math.max(0,scrollY),total=Math.max(0,document.documentElement.scrollHeight-innerHeight),progress=total?Math.min(1,y/total):0;
  const current=readCurrentSection();
  sceneScroll=y;root.style.setProperty('--sun-progress',String(progress));applyCurrentSection(current);
- if(motion==='calm')drawScene(performance.now(),false);
+ if(motion==='calm'&&!overlayOpen())drawScene(performance.now(),false);
 }
 function scheduleScroll(){
  if(document.hidden)return;
@@ -468,11 +470,28 @@ function lockBody(){
  document.body.style.overflow='hidden';
 }
 function unlockBody(){if(!bodyLock)return;document.body.style.overflow=bodyLock.overflow;document.body.style.paddingRight=bodyLock.padding;bodyLock=null}
+// Keep modal contents inside the visible viewport while the mobile keyboard is open.
+let dialogViewportFrame=0;
+function updateDialogViewport(){
+ dialogViewportFrame=0;
+ const dialog=$('dialog[open]');if(!dialog)return;
+ const visual=window.visualViewport;
+ root.style.setProperty('--dialog-vv-top',Math.max(0,visual?.offsetTop||0)+'px');
+ root.style.setProperty('--dialog-vv-height',Math.max(1,visual?.height||innerHeight)+'px');
+ const active=document.activeElement;
+ if(active&&dialog.contains(active)&&active.matches('input,textarea,select')){
+  const box=dialog.getBoundingClientRect(),field=active.getBoundingClientRect(),head=dialog.querySelector('.dialog-head')?.getBoundingClientRect();
+  const top=Math.max(box.top,head?.bottom||box.top)+8,bottom=box.bottom-8;
+  if(field.bottom>bottom)dialog.scrollTop+=Math.min(field.bottom-bottom,Math.max(0,field.top-top));
+  else if(field.top<top)dialog.scrollTop+=field.top-top;
+ }
+}
+function scheduleDialogViewport(){if($('dialog[open]')&&!dialogViewportFrame)dialogViewportFrame=requestAnimationFrame(updateDialogViewport)}
 function showDialog(dialog,trigger){
  if(dialog.open)return;
  
  returnFocus.set(dialog,trigger||document.activeElement);restoreFocus.set(dialog,true);lockBody();
- dialog.showModal();root.dataset.dialogOpen='true';stopScene();const heading=dialog.querySelector('[tabindex="-1"]');if(heading)heading.focus({preventScroll:true});
+ dialog.showModal();dialog.scrollTop=0;root.dataset.dialogOpen='true';stopScene();const heading=dialog.querySelector('[tabindex="-1"]');if(heading)heading.focus({preventScroll:true});scheduleDialogViewport();
 }
 function popDialog(dialog,restore=true){if(!dialog?.open)return;restoreFocus.set(dialog,restore);dialog.close()}
 function switchOrigin(trigger){
@@ -481,11 +500,15 @@ function switchOrigin(trigger){
  const origin=returnFocus.get(opened)||trigger;popDialog(opened,false);return origin;
 }
 function bindDialogs(){
+ window.visualViewport?.addEventListener('resize',scheduleDialogViewport,{passive:true});
+ window.visualViewport?.addEventListener('scroll',scheduleDialogViewport,{passive:true});
+ window.addEventListener('resize',scheduleDialogViewport,{passive:true});
+ document.addEventListener('focusin',scheduleDialogViewport);
  $$('dialog').forEach(dialog=>{
   dialog.addEventListener('close',()=>{
    if(dialog.open)return;
    const origin=returnFocus.get(dialog),restore=restoreFocus.get(dialog)!==false;returnFocus.delete(dialog);restoreFocus.delete(dialog);
-   if(!$('dialog[open]')){unlockBody();delete root.dataset.dialogOpen;refreshScene()}
+   if(!$('dialog[open]')){unlockBody();delete root.dataset.dialogOpen;root.style.removeProperty('--dialog-vv-top');root.style.removeProperty('--dialog-vv-height');refreshScene()}
    if(dialog.id==='demoDialog'){$('#demoContent').replaceChildren();$('#demoStatus').textContent=''}
    if(restore)queueMicrotask(()=>{if(!$('dialog[open]')){const target=origin?.isConnected&&origin.getClientRects().length?origin:$('.brand');target?.focus({preventScroll:true})}});
   });
@@ -503,7 +526,6 @@ const fields={name:$('#briefName'),email:$('#briefEmail'),goal:$('#briefGoal')};
 function setFieldError(field,message){const error=$('#'+field.id.replace('brief','').toLowerCase()+'Error');field.setAttribute('aria-invalid',String(Boolean(message)));field.closest('.field').classList.toggle('invalid',Boolean(message));error.textContent=t(message);error.hidden=!message}
 function validateField(name){
  const field=fields[name],value=field.value.trim();let result='';
- if(name==='name'&&!value)result='Informe seu nome ou o nome da empresa.';
  if(name==='email'&&value&&!field.validity.valid)result='Informe um endereço de e-mail válido.';
  if(name==='goal'&&value.length<8)result='Descreva o objetivo com pelo menos 8 caracteres.';
  setFieldError(field,result);return !result;
@@ -513,7 +535,7 @@ function openBrief(trigger,service='',plan='',term=''){
  const origin=switchOrigin(trigger);briefForm.reset();briefResult.hidden=true;$('#briefFeedback').textContent='';briefText='';briefPlan=plan;briefTerm=term;
  Object.values(fields).forEach(field=>setFieldError(field,''));
  const select=$('#briefService');if(Array.from(select.options).some(option=>option.value===service))select.value=service;
- showDialog($('#briefDialog'),origin);fields.name.focus({preventScroll:true});
+ showDialog($('#briefDialog'),origin);if(!coarsePointer.matches)fields.name.focus({preventScroll:true});
 }
 $('#briefService').addEventListener('change',()=>{briefPlan='';briefTerm='';briefResult.hidden=true;briefText=''});
 briefForm.addEventListener('input',()=>{if(!briefResult.hidden){briefResult.hidden=true;briefText=''}});
@@ -521,7 +543,7 @@ briefForm.addEventListener('submit',event=>{
  event.preventDefault();const invalid=Object.keys(fields).filter(name=>!validateField(name));
  if(invalid.length){fields[invalid[0]].focus();return}
  const data=new FormData(briefForm),rows=[
- ['Nome ou empresa',String(data.get('name')).trim()],
+ ['Nome ou empresa',String(data.get('name')).trim()||t('Não informado')],
  ['E-mail',String(data.get('email')).trim()||t('Não informado')],
  ['Tipo de solução',t(data.get('service'))],
  ['Plano de referência',briefPlan||t('A definir')],
@@ -563,7 +585,7 @@ const nav=$('#navlinks'),menu=$('#menuToggle'),navLinks=$$('#navlinks a[href^="#
 const navSections=$$('main > section[data-world]'),railLinks=$$('.route-rail a'),header=$('.header');
 let currentOrbit=null;
 function syncHeaderOffset(){root.style.setProperty('--header-offset',Math.ceil(header.getBoundingClientRect().height)+'px')}
-function closeMenu(focus=false){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label',t('Abrir menu'));if(focus)menu.focus()}
+function closeMenu(focus=false){const wasOpen=nav.classList.contains('open');nav.classList.remove('open');delete root.dataset.menuOpen;menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label',t('Abrir menu'));if(focus)menu.focus({preventScroll:true});if(wasOpen)refreshScene()}
 function readCurrentSection(){
  const point=Math.max(header.getBoundingClientRect().height+34,innerHeight*.40);
  let current='inicio';
@@ -589,7 +611,7 @@ function navigateTo(target){
  return true;
 }
 function bindNav(){
- menu.addEventListener('click',()=>{if(nav.classList.contains('open'))closeMenu(true);else{nav.classList.add('open');menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label',t('Fechar menu'));nav.querySelector('a').focus()}});
+ menu.addEventListener('click',()=>{if(nav.classList.contains('open'))closeMenu(true);else{nav.classList.add('open');root.dataset.menuOpen='true';stopScene();menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label',t('Fechar menu'));nav.scrollTop=0;if(!coarsePointer.matches)nav.querySelector('a').focus({preventScroll:true})}});
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('open')&&!$('dialog[open]'))closeMenu(true)});
  document.addEventListener('click',event=>{
   if(nav.classList.contains('open')&&!nav.contains(event.target)&&!menu.contains(event.target))closeMenu();
@@ -608,7 +630,7 @@ function bindNav(){
   }
  });
  if('ResizeObserver'in window)new ResizeObserver(syncHeaderOffset).observe(header);
- window.addEventListener('resize',syncHeaderOffset,{passive:true});syncHeaderOffset();
+ window.addEventListener('resize',syncHeaderOffset,{passive:true});window.addEventListener('orientationchange',()=>closeMenu(),{passive:true});syncHeaderOffset();
  if('IntersectionObserver'in window){const obs=new IntersectionObserver(scheduleScroll,{rootMargin:'-40% 0px -55% 0px',threshold:0});navSections.forEach(section=>obs.observe(section))}
 }
 

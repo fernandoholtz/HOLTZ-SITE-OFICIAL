@@ -661,3 +661,88 @@ html[data-motion="orbit"] .planet-canvas[data-renderer="canvas"]:not(.dragging){
 @media(max-width:380px){.header .actions{gap:5px}.locale-select{max-width:60px;padding-inline:5px}.menu-toggle{padding-inline:8px}.brand{font-size:24px}}
 html[data-dialog-open="true"] .grain{display:none}
 html[data-dialog-open="true"] .world-globe canvas{transition:none!important}
+
+/* v0.4 — Mobile hardening. Keep the visual identity, but avoid intrinsic-size overflow. */
+body{min-width:0}
+.wrap,.header .actions,.hero-copy,.planet-intro>*,.case-group>*,.price-grid>*,.process-list>*,.menu-grid>*,.footer-top>*,.dialog-body,.demo-panel,.demo-stat{min-width:0}
+h1,h2,h3,h4,p,li,dd,.btn,.tab,.badge,.price-value,.footer-legal,.case-top,.demo-option,.field label{overflow-wrap:anywhere}
+img,video{max-width:100%}
+#navlinks{max-height:calc(100vh - var(--header-offset) - 24px)}
+@supports(height:100dvh){#navlinks{max-height:calc(100dvh - var(--header-offset) - 24px)}}
+#navlinks .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#navlinks .menu-grid a{min-width:0;overflow-wrap:anywhere}
+.menu-settings{flex-wrap:wrap}
+.menu-settings .motion-select{min-width:0;max-width:100%}
+.dialog{max-height:min(89vh,900px);overscroll-behavior:contain;scroll-padding:76px 0 16px}
+@supports(height:100dvh){.dialog{max-height:min(89dvh,900px)}}
+.dialog-head h2{min-width:0;overflow-wrap:anywhere}
+.dialog-head .iconbtn{flex:none}
+.dialog-actions>*{min-width:0;max-width:100%;white-space:normal}
+.demo-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.demo-option input{flex:none}
+.demo-option>label,.demo-option>span,.lead-row>div{min-width:0}
+.field input,.field select,.field textarea{font-size:16px;max-width:100%;scroll-margin-block:14px}
+html[data-dialog-open="true"] .holtz-chat-launcher,html[data-menu-open="true"] .holtz-chat-launcher{visibility:hidden}
+@media(max-width:900px),(hover:none) and (pointer:coarse){
+ .planet-canvas{touch-action:pan-y pinch-zoom}
+ .globe-reset{min-width:44px;min-height:44px}
+ .header{backdrop-filter:blur(9px)}
+ .footer{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+ /* The visual viewport also tracks mobile keyboards, unlike the layout viewport. */
+ .dialog[open]{position:fixed;inset:auto;top:calc(var(--dialog-vv-top,0px) + max(8px,env(safe-area-inset-top,0px)));left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px));margin:0 auto;width:min(760px,calc(100% - 16px));max-height:min(900px,calc(var(--dialog-vv-height,100vh) - max(8px,env(safe-area-inset-top,0px)) - max(8px,env(safe-area-inset-bottom,0px))));transform:none}
+ .dialog-head{padding:10px 12px;gap:10px}
+ .dialog-head h2{font-size:clamp(21px,5vw,30px)}
+ .dialog-body{padding:14px}
+ .dialog-actions .btn{flex:1 1 140px}
+ .demo-panel{padding:12px}
+ .demo-stats{gap:6px}
+ .demo-stat{padding:8px;font-size:12px}
+ .demo-stat strong{font-size:20px}
+ .brief-result{padding:12px}
+ .world-globe .planet-stage{overflow:clip}
+}
+@media(max-width:700px){
+ :root{--gutter:clamp(12px,4.8vw,20px)}
+ .navrow{gap:8px}
+ .header .actions{gap:6px;min-width:0}
+ .header .brand{gap:6px;font-size:clamp(23px,6vw,27px)}
+ .header .brand svg{width:26px;height:26px}
+ .locale-select{font-size:16px;max-width:65px;padding:6px;min-height:44px}
+ .menu-toggle{padding:8px 10px}
+ #navlinks{left:max(var(--gutter),env(safe-area-inset-left,0px));right:max(var(--gutter),env(safe-area-inset-right,0px));width:auto;top:calc(100% + 6px);padding:12px;gap:8px;max-height:calc(100dvh - var(--header-offset) - 18px)}
+ #navlinks a:not(.btn){padding:8px;min-height:46px;font-size:14px}
+ .menu-settings .motion-select{font-size:16px;max-width:100%}
+ .hero{padding-block:34px 24px}
+ .hero h1{font-size:clamp(36px,11.2vw,63px);max-width:100%}
+ .hero .hero-actions{flex-wrap:wrap}
+ .hero .hero-actions .btn{min-height:46px;max-width:100%}
+ .skills-orbit a{min-height:40px}
+ .case-points div{grid-template-columns:minmax(0,80px) minmax(0,1fr)}
+ .case-top{flex-wrap:wrap}
+ .price-shell{padding:12px}
+ .price-card{padding:16px}
+ .contact-panel{padding:16px}
+ .contact-profile h3{overflow-wrap:anywhere}
+ .contact-optional .btn{width:100%;white-space:normal}
+ .footer-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px}
+ .footer-tools,.footer-changes{max-width:100%}
+ .footer-legal{max-width:100%}
+ .section:not(.hero){padding-block:48px 36px}
+ .js .reveal-ready:not(.revealed){opacity:1;transform:none}
+}
+@media(max-width:380px){
+ .header .brand svg{width:24px;height:24px}
+ .menu-toggle{gap:6px;padding-inline:8px}
+ .hero h1{font-size:clamp(34px,11.2vw,43px)}
+ .hero .hero-actions .btn{flex:1 1 100%;justify-content:center}
+ .case-points div,.brief-result dl div{grid-template-columns:minmax(0,1fr)}
+ .contact-profile{grid-template-columns:76px minmax(0,1fr);gap:10px}
+ .demo-stats{grid-template-columns:repeat(auto-fit,minmax(75px,1fr))}
+ #navlinks .menu-grid{gap:3px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ .navrow{min-height:55px}
+ #navlinks{max-height:calc(100dvh - var(--header-offset) - 12px)}
+ .dialog[open]{max-height:calc(var(--dialog-vv-height,100dvh) - 16px)}
+ .dialog-head h2{font-size:22px}
+}

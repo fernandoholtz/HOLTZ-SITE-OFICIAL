@@ -1,6 +1,6 @@
 # holtz. — Estúdio digital independente
 
-Site comercial de Fernando Holtz Ventura. Versão de homologação v0.3.1, baseada no protótipo aprovado em 25/12/2026.
+Site comercial de Fernando Holtz Ventura. Versão de homologação v0.4.0, baseada no protótipo aprovado em 25/12/2026.
 
 ## Executar localmente
 
@@ -20,13 +20,15 @@ Acesse http://localhost:8000. Utilize HTTP local em vez de abrir o HTML via `fil
 - `assets/js/i18n.js`: catálogo local PT-BR, EN e ES; seletor e links compartilháveis com `?lang=en` ou `?lang=es`.
 - `assets/js/site.js`: navegação, filtros, preços de referência, meteoros, demos, briefing e contatos.
 - `assets/js/chat-engine.js`: motor local de classificação de intenções, com respostas comerciais aprovadas e preços do catálogo do site.
-- `assets/js/chat.js` e `assets/css/chat.css`: atendimento lateral, três idiomas e contato humano voluntário.
+- `assets/js/chat.js` e `assets/css/chat.css`: atendimento lateral, idioma do chat independente do site (PT/EN/ES) e contato humano voluntário.
 - `assets/js/chat-viewport.js`: acompanha a área visível (VisualViewport) durante a digitação móvel e mantém o campo de envio acessível.
 - `assets/js/planets.js`: projeção esférica interativa, WebGL e alternativa Canvas 2D.
 - `assets/planets/`: texturas locais, carregadas conforme a visibilidade dos planetas.
 - `assets/images/`: retrato, campo estelar e favicon aprovados.
 - `tests/check.py`: verificação de integridade dos recursos, navegação e seções.
 - `tests/chat.cjs`: testes unitários de perguntas, contexto, privacidade e tentativas de manipulação.
+- `tests/chat-knowledge.cjs`: cobertura das respostas comerciais, 12 planos e idiomas; use `--report` para obter as perguntas e respostas efetivamente geradas.
+- `docs/homologacao-v0.4.0.md`: relatório de perguntas, respostas e checklist pré-lançamento.
 - `tests/chat-viewport.cjs`: testes de dimensões, rotação, teclado virtual e fallback.
 - `tests/chat-smoke.cjs`: testes de interface do assistente, incluindo simulação de teclado.
 - `tests/i18n.cjs`: testes unitários do seletor, mensagens e fallback de idioma.
@@ -45,6 +47,7 @@ python3 tests/check.py
 node --check assets/js/i18n.js
 node tests/i18n.cjs
 node tests/chat.cjs
+node tests/chat-knowledge.cjs
 node tests/chat-viewport.cjs
 node --check assets/js/site.js
 node --check assets/js/planets.js
@@ -57,6 +60,7 @@ npm install --no-save playwright
 npx playwright install chromium
 node tests/smoke.cjs
 node tests/chat-smoke.cjs
+node tests/mobile.cjs
 ```
 
 Use BASE_URL para testar uma URL diferente. Os dados das demonstrações são ilustrativos; nenhum pedido, reserva, pagamento ou requisição de API real é efetuado. O briefing é produzido no navegador e só sai dele quando o visitante decide compartilhar por e-mail. O chat local não usa IA generativa, não faz chamadas externas, não salva transcrições e não exige dados pessoais. O visitante pode limpar a conversa e escolher compartilhar uma mensagem revisada pelo WhatsApp ou e-mail. Os links de contato existentes no protótipo foram mantidos.

@@ -65,3 +65,9 @@
 .chat-body{display:flex;flex-direction:column;min-height:0;flex:1 1 auto;overflow:hidden}
 @media(prefers-reduced-motion:reduce){.holtz-chat-launcher{transition:none}}
 @media print{.holtz-chat,.holtz-chat-launcher{display:none!important}}
+
+/* Language changes are local to the conversation, not the site. */
+.chat-locale{font:600 12px/1.2 var(--body,system-ui,sans-serif);min-height:34px;max-width:58px;padding:5px;color:#e7edee;background:#0a131d;border:1px solid #415d6e;border-radius:7px}
+.chat-foot{min-width:0}
+@media(pointer:coarse){.chat-locale{font-size:16px;min-height:40px}}
+.chat-tiny .chat-locale{min-height:32px;font-size:14px}

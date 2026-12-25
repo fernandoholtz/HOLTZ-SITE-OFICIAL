@@ -837,6 +837,11 @@ const translations=Object.freeze({
   "Chat adjusts to the visible area above the keyboard on phones.",
   "El chat se adapta al espacio visible sobre el teclado en móviles."
  ],
+ "Revisão móvel de menus, formulários e navegação; respostas comerciais ampliadas e idioma independente no chat.": [
+  "Mobile review of menus, forms and navigation; expanded service answers and independent chat language.",
+  "Revisión móvil de menús, formularios y navegación; respuestas comerciales ampliadas e idioma independiente en el chat."
+ ],
+ "Opcional.": ["Optional.","Opcional."],
  "O que mudou": [
   "What's new",
   "Novedades"
@@ -1926,9 +1931,9 @@ function readLocale(){
  return 'pt-BR';
 }
 const holtzLocale=Object.freeze({locale:readLocale()});
-function t(value){
- if(typeof value!=='string'||holtzLocale.locale==='pt-BR')return value;
- const index=holtzLocale.locale==='en'?0:1;
+function t(value,locale=holtzLocale.locale){
+ if(typeof value!=='string'||!['en','es'].includes(locale))return value;
+ const index=locale==='en'?0:1;
  if(Object.hasOwn(translations,value))return translations[value][index];
  const normalized=value.trim().replace(/\s+/g,' ');
  if(!normalized||!Object.hasOwn(translations,normalized))return value;
