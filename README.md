@@ -1,6 +1,6 @@
 # holtz. — Estúdio digital independente
 
-Site comercial de Fernando Holtz Ventura. Versão de homologação v0.4.0, baseada no protótipo aprovado em 25/12/2026.
+Site comercial de Fernando Holtz Ventura. Versão de homologação v0.4.1, baseada no protótipo aprovado em 25/12/2026.
 
 ## Executar localmente
 

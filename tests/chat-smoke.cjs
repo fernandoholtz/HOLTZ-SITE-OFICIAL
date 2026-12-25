@@ -46,9 +46,16 @@ const url=process.env.BASE_URL||'http://localhost:8000/';
   const fit=async(height,top=0)=>{
    await mobile.evaluate(([h,t])=>window.testKeyboard(h,t),[height,top]);
    await mobile.waitForFunction(h=>document.getElementById('holtzChat').style.getPropertyValue('--chat-viewport-height')===h+'px',height);
+   // A viewport resize can invalidate composited fixed-element layout asynchronously.
+   // Wait for the measured panel, not merely its inline CSS variable, to be updated.
+   await mobile.waitForFunction(([h,t])=>{
+    const p=document.getElementById('holtzChat'),r=p.getBoundingClientRect();
+    return r.top>=t-1&&r.bottom<=t+h+1;
+   },[height,top],{timeout:2500}).catch(()=>{});
    const bounds=await mobile.evaluate(()=>{
     const rect=id=>{const r=document.getElementById(id).getBoundingClientRect();return {top:r.top,bottom:r.bottom,height:r.height}};
-    return {panel:rect('holtzChat'),input:rect('chatInput'),send:rect('chatSend'),log:rect('chatLog')};
+    const p=document.getElementById('holtzChat'),css=getComputedStyle(p);
+    return {panel:rect('holtzChat'),input:rect('chatInput'),send:rect('chatSend'),log:rect('chatLog'),diagnostic:{class:p.className,inline:p.style.cssText,bottom:css.bottom,maxHeight:css.maxHeight,layoutHeight:document.documentElement.clientHeight,innerHeight,visualHeight:visualViewport.height,visualTop:visualViewport.offsetTop}};
    });
    assert(bounds.panel.top>=top-1&&bounds.panel.bottom<=top+height+1,JSON.stringify(bounds));
    for(const key of ['input','send'])assert(bounds[key].top>=top&&bounds[key].bottom<=top+height+1&&bounds[key].height>=40,key+' obscured: '+JSON.stringify(bounds));

@@ -25,6 +25,10 @@
    panel.classList.toggle('chat-compact',next.compact);
    panel.classList.toggle('chat-tiny',next.tiny);
    panel.classList.toggle('chat-obscured',next.obscured);
+   // Apply the measured values to the fixed-position constraints directly as well.
+   // Keep CSS safe-area gaps and the no-JavaScript viewport fallback intact.
+   panel.style.setProperty('bottom',`calc(${next.bottom}px + var(--chat-bottom-gap))`);
+   panel.style.setProperty('max-height',`min(600px, calc(${next.height}px - var(--chat-top-gap) - var(--chat-bottom-gap)))`);
    last=next;
    if(nearEnd&&!log.closest('[hidden]'))log.scrollTop=log.scrollHeight;
    // Keep the editable handoff visible using only the panel's scrolling area.

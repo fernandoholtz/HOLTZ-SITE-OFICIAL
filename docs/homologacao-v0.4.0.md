@@ -1,4 +1,4 @@
-# Relatório de homologação — holtz. v0.4.0
+# Relatório de homologação — holtz. v0.4.0 / v0.4.1
 
 **Data de referência:** 25/12/2026  
 **Situação:** homologação pré-lançamento; a página de teste permanece no GitHub Pages e não foi anunciada comercialmente.  
@@ -15,7 +15,7 @@
 | Planetas e animações | Preservados. Gestos verticais de rolagem e zoom disponíveis nos globos móveis; limitações de resolução e frequência no celular; animações pausadas enquanto menu, chat ou diálogo estão abertos. |
 | Rodapé | Espaço adicional reservado para o botão de conversa; conteúdo e links quebram linha em telas estreitas. |
 
-**Validações:** integridade de 122 IDs, oito planetas, dez texturas e seis demos; testes de localização; 35 verificações anteriores do motor; 129 verificações adicionais de conhecimento e idiomas; nove cenários de geometria do teclado com transições. O roteiro de navegador inclui 320, 360, 390, 412, 768 e 844 pixels CSS, incluindo orientação horizontal. A homologação física no Samsung Galaxy S25 Ultra, iPhone/Safari e outros aparelhos ainda é necessária. Não é correto declarar compatibilidade universal sem esses testes.
+**Validações:** integridade de 122 IDs, oito planetas, dez texturas e seis demos; testes de localização; 35 verificações anteriores do motor; 129 verificações adicionais de conhecimento e idiomas; nove cenários de geometria do teclado com transições. O navegador Chromium aprovou os fluxos gerais e as seis dimensões do roteiro móvel (320×568, 360×800, 390×844, 412×915, 768×1024 e 844×390 pixels CSS), incluindo orientação horizontal, na execução [51862265304](https://github.com/fernandoholtz/HOLTZ-SITE-OFICIAL/actions/runs/51862265304). A simulação de teclado do mesmo teste apresentou um erro de posicionamento, motivando a correção v0.4.1 e nova execução da suíte. A homologação física no Samsung Galaxy S25 Ultra, iPhone/Safari e outros aparelhos ainda é necessária. Não é correto declarar compatibilidade universal sem esses testes.
 
 ## 2. Atendimento: regras e limites
 
