@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="pt-BR" data-motion="calm">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070c13">
+<meta name="description" content="holtz. — Estúdio digital independente de Fernando Holtz. Sites, aplicativos, sistemas web, integrações e automações.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="holtz. — Ideias em órbita">
+<meta property="og:description" content="Sites, aplicativos e sistemas desenvolvidos com clareza, precisão e atendimento direto.">
+
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>holtz. — Estúdio digital independente</title>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#conteudo" data-i18n="nav.skip">Ir para o conteúdo</a>
+<div class="telemetry" aria-hidden="true"><div class="telemetry__fill"></div></div>
+<div class="cosmos-backdrop" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="meteorCanvas" aria-hidden="true"></canvas>
+<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden">
+<defs>
+
+
+
+
+
+
+
+
+
+
+
+</defs>
+
+
+
+
+
+
+
+
+
+<symbol id="i-email" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M4.8 18.2 3 21l3.8-1.1a9 9 0 1 0-2-1.7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 7.5c.5-.2.7.1.9.6l.7 1.5c.2.4-.1.8-.5 1.2-.2.2.1.8.7 1.4.8.8 1.9 1.6 2.4 1.5l.9-1c.2-.2.5-.2.8 0l1.5.8c.4.2.5.5.4.9-.3 1.1-1.1 1.7-2.3 1.5-2.7-.4-5.5-2.8-6.7-5.2-.7-1.3-.2-2.7 1.2-3.2Z" fill="currentColor"/></symbol>
+<symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M5 3.5h14A1.5 1.5 0 0 1 20.5 5v14a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V5A1.5 1.5 0 0 1 5 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/><path d="M8 11v6m4-6v6m0-3c0-4 5-4 5 0v3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 4.7-3.6 7.5-8 9-4.4-1.5-8-4.3-8-9V6l8-3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.5 12 2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<svg class="grain" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><filter id="grainFilter"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grainFilter)"/></svg>
+<noscript><link rel="stylesheet" href="assets/css/no-script.css"><p class="noscript">Os conteúdos comerciais continuam legíveis. A navegação orbital, os estudos de caso e o briefing interativo precisam de JavaScript.</p></noscript>
+<header class="header"><div class="wrap navrow">
+<a class="brand" href="#inicio" aria-label="holtz., início">
+<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="var(--gold)" stroke-width="1.2"/><path d="M13 28V12M13 21h14M27 12v16" fill="none" stroke="var(--ink)" stroke-width="2.3" stroke-linecap="round"/><circle cx="32" cy="8" r="2.6" fill="var(--accent)"/></svg><span>holtz<span class="brand-dot">.</span></span>
+</a>
+<span class="header-context" id="activeSection">Início</span>
+<div class="actions">
+<button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menu"><span>Menu</span><span class="menu-lines" aria-hidden="true"></span></button>
+<button class="btn desktop-cta" type="button" data-brief>Iniciar projeto <span aria-hidden="true">↗</span></button>
+</div>
+<nav id="navlinks" aria-label="Navegação principal">
+<div class="menu-grid"><a href="#inicio">Início</a><a href="#solucoes">Serviços</a><a href="#portfolio">Portfólio</a><a href="#processo">Processo</a><a href="#investimento">Investimento</a><a href="#faq">FAQ</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></div>
+<label class="menu-settings" for="motionSelect">Movimento <select class="motion-select" id="motionSelect"><option value="orbit">Movimento ativo</option><option value="calm">Calmo</option><option value="paused">Pausado</option></select></label>
+<button class="btn primary menu-brief" type="button" data-brief>Iniciar projeto ↗</button>
+</nav></div></header>
+<nav class="route-rail" aria-label="Navegar entre as seções"><a href="#inicio" aria-label="Início"><span aria-hidden="true">Início</span></a><a href="#solucoes" aria-label="Serviços"><span aria-hidden="true">Serviços</span></a><a href="#portfolio" aria-label="Portfólio"><span aria-hidden="true">Portfólio</span></a><a href="#processo" aria-label="Processo"><span aria-hidden="true">Processo</span></a><a href="#investimento" aria-label="Investimento"><span aria-hidden="true">Investimento</span></a><a href="#faq" aria-label="FAQ"><span aria-hidden="true">FAQ</span></a><a href="#sobre" aria-label="Sobre"><span aria-hidden="true">Sobre</span></a><a href="#contato" aria-label="Contato"><span aria-hidden="true">Contato</span></a></nav>
+<main id="conteudo">
+<section class="hero" id="inicio" data-world="mercury" aria-labelledby="heroTitle">
+<div class="hero-copy">
+<span class="eyebrow" data-i18n="hero.kicker">Estúdio digital independente · Brasil</span>
+<h1 id="heroTitle"><span data-i18n="hero.title">Ideias em órbita.</span> <em data-i18n="hero.emphasis">Negócios em evolução.</em></h1>
+<p data-i18n="hero.description">Sites, aplicativos e sistemas que resolvem necessidades reais. Do primeiro esboço à integração dos dados, você trabalha diretamente com quem desenvolve.</p>
+<div class="hero-actions"><a class="btn primary" href="#contato">Vamos conversar <span aria-hidden="true">↗</span></a><a class="btn link" href="#portfolio">Conheça os projetos <span class="arrow" aria-hidden="true">↘</span></a></div>
+<ul class="skills-orbit" aria-label="Áreas de atuação"><li><a href="#serviceFullStack">Full Stack</a></li><li><a href="#serviceApis">APIs e integrações</a></li><li><a href="#solucoes">Web e mobile</a></li><li><a href="#serviceSecurity">Segurança de aplicações</a></li></ul>
+<p class="hero-note"><span class="signal-dot" aria-hidden="true"></span><span>Atendimento remoto e propostas sob medida.</span></p>
+</div>
+<figure class="world-globe hero-globe" data-planet="mercury">
+<div class="planet-stage"><canvas class="planet-canvas" width="320" height="320" tabindex="0" role="img" aria-label="Globo de Mercúrio. Arraste para girar ou use as setas. Home recentraliza." title="Arraste para girar · use as setas do teclado"></canvas></div>
+<figcaption><span class="planet-name">Mercúrio</span><span class="planet-controls">Arraste para girar <button type="button" class="globe-reset" title="Recentralizar globo" aria-label="Recentralizar globo de Mercúrio">↺</button></span></figcaption>
+</figure>
+</section>
+<div class="wrap proof"><strong>Atendimento direto com Fernando Holtz</strong><span class="proof-meta"><span class="signal-dot" aria-hidden="true"></span> Consultas para novos projetos sob alinhamento de agenda</span><p>Curitiba e região · remoto</p></div>
+
+<section class="section" id="solucoes" data-world="venus" aria-labelledby="servicesTitle">
+<div class="wrap">
+<div class="planet-intro"><div class="section-head reveal"><div><span class="eyebrow"><span class="section-no">01</span>Serviços</span><h2 id="servicesTitle">Da ideia ao sistema <em>em produção.</em></h2></div><p data-i18n="services.description">Comece com o que precisa agora. O escopo cresce quando houver motivo, orçamento e uma solução bem definida.</p></div><figure class="world-globe " data-planet="venus">
+<div class="planet-stage"><canvas class="planet-canvas" width="320" height="320" tabindex="0" role="img" aria-label="Globo de Vênus. Arraste para girar ou use as setas. Home recentraliza." title="Arraste para girar · use as setas do teclado"></canvas></div>
+<figcaption><span class="planet-name">Vênus</span><span class="planet-controls">Arraste para girar <button type="button" class="globe-reset" title="Recentralizar globo" aria-label="Recentralizar globo de Vênus">↺</button></span></figcaption>
+</figure></div>
+<div class="services-grid">
+<article class="service reveal" aria-labelledby="serviceTitle1"><span class="index"><span class="index-num">01</span> / PRESENÇA DIGITAL</span><h3 id="serviceTitle1">Sites e landing pages</h3><p>Presença institucional, captação de clientes, páginas multilíngues e experiências responsivas.</p><div class="service-actions"><a class="btn link" href="#investimento" data-price="web" aria-label="Sites — ver escopo e investimento">Ver escopo e preço <span class="arrow" aria-hidden="true">↗</span></a><button type="button" class="btn link brief-link" data-brief data-service="Site ou landing page">Abrir briefing</button></div></article>
+<article class="service reveal" aria-labelledby="serviceTitle2"><span class="index"><span class="index-num">02</span> / MOBILE</span><h3 id="serviceTitle2">Aplicativos iOS e Android</h3><p>Protótipos navegáveis, MVPs e aplicativos multiplataforma com React Native e Expo.</p><div class="service-actions"><a class="btn link" href="#investimento" data-price="apps" aria-label="Aplicativos — ver escopo e investimento">Ver escopo e preço <span class="arrow" aria-hidden="true">↗</span></a><button type="button" class="btn link brief-link" data-brief data-service="Aplicativo mobile">Abrir briefing</button></div></article>
+<article class="service reveal" id="serviceFullStack" aria-labelledby="serviceTitle3"><span class="index"><span class="index-num">03</span> / SISTEMAS</span><h3 id="serviceTitle3">Sistemas web e CRM</h3><p>Gestão, áreas restritas, dados e fluxos operacionais personalizados.</p><div class="service-actions"><a class="btn link" href="#investimento" data-price="systems" aria-label="Sistemas web e CRM — ver escopo e investimento">Ver escopo e preço <span class="arrow" aria-hidden="true">↗</span></a><button type="button" class="btn link brief-link" data-brief data-service="Sistema web / CRM">Abrir briefing</button></div></article>
+<article class="service reveal" id="serviceApis" aria-labelledby="serviceTitle4"><span class="index"><span class="index-num">04</span> / BACK-END</span><h3 id="serviceTitle4">APIs e integrações</h3><p>Conexões entre aplicações, formulários, notificações e serviços comerciais.</p><div class="service-actions"><a class="btn link" href="#investimento" data-price="systems" aria-label="APIs e integrações — ver escopo e investimento">Ver escopo e preço <span class="arrow" aria-hidden="true">↗</span></a><button type="button" class="btn link brief-link" data-brief data-service="APIs e integrações">Abrir briefing</button></div></article>
+<article class="service reveal" aria-labelledby="serviceTitle5"><span class="index"><span class="index-num">05</span> / DADOS</span><h3 id="serviceTitle5">Dados e automação</h3><p>Painéis de indicadores, tratamento de informações e redução de tarefas manuais.</p><div class="service-actions"><a class="btn link" href="#investimento" data-price="systems" data-price-group="data" aria-label="Dados e automação — ver escopo e investimento">Ver escopo e preço <span class="arrow" aria-hidden="true">↗</span></a><button type="button" class="btn link brief-link" data-brief data-service="Dados e automação">Abrir briefing</button></div></article>
+<article class="service reveal" id="serviceSecurity" aria-labelledby="serviceTitle6"><span class="index"><span class="index-num">06</span> / PROTEÇÃO</span><h3 id="serviceTitle6">Segurança e privacidade</h3><p>Autenticação, permissões e boas práticas definidas de acordo com o escopo.</p><div class="service-actions"><button type="button" class="btn link" data-brief data-service="Segurança e privacidade" aria-label="Segurança e privacidade — consultar escopo">Consultar escopo <span class="arrow" aria-hidden="true">↗</span></button></div></article>
+</div>
+</div>
+<div class="scene-next"><a href="#portfolio">Portfólio <span aria-hidden="true">↓</span></a></div></section>
+
+<section class="section" id="portfolio" data-world="earth" aria-labelledby="portfolioTitle">
+<div class="wrap">
+<div class="planet-intro"><div class="section-head reveal"><div><span class="eyebrow"><span class="section-no">02</span>Portfólio</span><h2 id="portfolioTitle">O trabalho por trás da <em class="editorial-underline">interface.<svg viewBox="0 0 260 18" aria-hidden="true" preserveAspectRatio="none"><path d="M4 13C70 1 152 3 256 8"/></svg></em></h2></div><p data-i18n="portfolio.description">Seis experiências funcionais, com dados de exemplo. Explore interfaces, fluxos e decisões de arquitetura; os estudos são conceitos demonstrativos.</p></div><figure class="world-globe " data-planet="earth">
+<div class="planet-stage"><canvas class="planet-canvas" width="320" height="320" tabindex="0" role="img" aria-label="Globo de Terra. Arraste para girar ou use as setas. Home recentraliza." title="Arraste para girar · use as setas do teclado"></canvas></div>
+<figcaption><span class="planet-name">Terra</span><span class="planet-controls">Arraste para girar <button type="button" class="globe-reset" title="Recentralizar globo" aria-label="Recentralizar globo de Terra">↺</button></span></figcaption>
+</figure></div>
+<div class="tabs" id="portfolioTabs" role="tablist" aria-label="Filtrar projetos"><button class="tab" type="button" id="portfolio-all" role="tab" aria-selected="true" aria-controls="portfolioPanel" tabindex="0" data-filter="all">Todos</button><button class="tab" type="button" id="portfolio-web" role="tab" aria-selected="false" aria-controls="portfolioPanel" tabindex="-1" data-filter="web">Sites</button><button class="tab" type="button" id="portfolio-apps" role="tab" aria-selected="false" aria-controls="portfolioPanel" tabindex="-1" data-filter="apps">Aplicativos</button><button class="tab" type="button" id="portfolio-systems" role="tab" aria-selected="false" aria-controls="portfolioPanel" tabindex="-1" data-filter="systems">Sistemas e APIs</button><button class="tab" type="button" id="portfolio-data" role="tab" aria-selected="false" aria-controls="portfolioPanel" tabindex="-1" data-filter="data">Dados</button></div>
+<div id="portfolioPanel" class="portfolio-grid" role="tabpanel" aria-labelledby="portfolio-all" aria-live="polite" tabindex="0"><div class="case-group"><article class="case project case-feature" data-case-category="systems">
+<div class="case-visual" aria-hidden="true">
+<div class="crm-mock"><div class="crm-sidebar"><strong>fluxo.</strong><span>Visão geral</span><span>Pipeline</span><span>Contatos</span><span>Atividades</span></div><div class="crm-screen"><div class="mock-top"><strong>Pipeline comercial</strong><span>HOJE</span></div><div class="mock-metrics"><div class="mock-metric">Novos<b>12</b></div><div class="mock-metric">Em contato<b>08</b></div><div class="mock-metric">Fechados<b>04</b></div></div><div class="mock-board"><div class="mock-col"><b>Novo</b><span class="mock-lead">Empresa A</span><span class="mock-lead">Empresa B</span></div><div class="mock-col"><b>Contato</b><span class="mock-lead">Empresa C</span><span class="mock-lead">Empresa D</span></div><div class="mock-col"><b>Fechado</b><span class="mock-lead">Empresa E</span></div></div></div></div>
+</div>
+<div class="case-copy"><div class="case-top"><span class="badge">CONCEITO · WEB</span><span class="mono small">01 / CRM</span></div><h3>Fluxo CRM</h3><p>Um painel pensado para equipes pequenas que precisam organizar contatos e próximos passos sem depender de planilhas dispersas.</p>
+<dl class="case-points"><div><dt>Problema</dt><dd>O acompanhamento comercial fica fragmentado entre registros e mensagens.</dd></div><div><dt>Solução</dt><dd>Pipeline visual, etapas de contato e indicadores de acompanhamento.</dd></div><div><dt>Stack</dt><dd>React, API REST e PostgreSQL (arquitetura proposta).</dd></div><div><dt>Resultado</dt><dd>O protótipo demonstra uma visão única da jornada de cada lead.</dd></div></dl>
+<div class="case-actions"><button type="button" class="btn outline" data-open-demo="crm">Experimentar CRM ↗</button><button type="button" class="btn" data-case="crm">Ver detalhes</button></div></div>
+</article><article class="case project" data-case-category="web"><div class="case-visual mini-visual" aria-hidden="true"><div class="mock-window"><div class="mock-window-top">● ● ● <span>LINHA &amp; FORMA</span></div><div class="landing-mock"><strong>Seu estilo.<br>Seu momento.</strong><small>Barbearia e cuidado pessoal</small><span class="mock-pill">Agendar horário →</span></div></div></div><div class="case-copy"><div class="case-top"><span class="badge">DEMO LOCAL</span></div><h3>Linha &amp; Forma</h3><p>Uma landing page que apresenta serviços e permite selecionar um horário de atendimento.</p><div class="case-actions"><button type="button" class="btn outline" data-open-demo="landing">Experimentar ↗</button></div></div></article><article class="case project" data-case-category="apps">
+<div class="case-visual mobile-visual" aria-hidden="true"><div class="phone"><div class="phone-notch"></div><div class="phone-date">HOJE / ROTINA</div><div class="phone-title">ritmo<i>.</i></div><div class="phone-progress"><span></span></div><div class="phone-item"><b>✓</b> Estudar</div><div class="phone-item"><b>✓</b> Caminhar</div><div class="phone-item">○ Organizar tarefas</div></div></div>
+<div class="case-copy"><div class="case-top"><span class="badge">CONCEITO · MOBILE</span><span class="mono small">02</span></div><h3>Ritmo</h3><p>Uma experiência móvel simples para registrar hábitos e visualizar o progresso diário sem distrações.</p><dl class="case-points"><div><dt>Problema</dt><dd>Rotinas difíceis de acompanhar.</dd></div><div><dt>Solução</dt><dd>Checklist diário e progresso.</dd></div><div><dt>Stack</dt><dd>React Native / Expo, persistência local (proposta).</dd></div><div><dt>Resultado</dt><dd>Um fluxo curto, claro e fácil de retomar.</dd></div></dl><div class="case-actions"><button type="button" class="btn outline" data-open-demo="habit">Experimentar app ↗</button><button type="button" class="btn" data-case="ritmo">Ver detalhes</button></div></div>
+</article></div><div class="case-group reverse"><article class="case project case-feature" data-case-category="data"><div class="case-visual mini-visual" aria-hidden="true"><div class="mock-window"><div class="mock-window-top">● ● ● <span>OBSERVATÓRIO</span></div><div class="mock-chart-body"><span>Desempenho comercial</span><div class="mock-metrics"><div class="mock-metric">Visitas<b>248</b></div><div class="mock-metric">Leads<b>32</b></div><div class="mock-metric">Vendas<b>8</b></div></div><svg viewBox="0 0 300 95" fill="none"><path d="M4 20H296M4 50H296M4 80H296" stroke="#2a3e50"/><path d="M4 78L50 56L90 68L140 31L185 42L230 16L294 5" stroke="#7ee0d4" stroke-width="3"/></svg></div></div></div><div class="case-copy"><div class="case-top"><span class="badge">DEMO LOCAL</span></div><h3>Observatório</h3><p>Indicadores comerciais em períodos de 7, 30 e 90 dias, com gráficos e dados de exemplo.</p><div class="case-actions"><button type="button" class="btn outline" data-open-demo="analytics">Experimentar ↗</button></div></div></article><article class="case project" data-case-category="systems"><div class="case-visual mini-visual" aria-hidden="true"><div class="mock-window api-preview"><div class="mock-window-top">● ● ● <span>PONTE API</span></div><pre>GET /api/pedidos
+Authorization: Bearer …
+
+<span>200 OK</span>
+{ "status": "authorized" }</pre></div></div><div class="case-copy"><div class="case-top"><span class="badge">DEMO LOCAL</span></div><h3>Ponte API</h3><p>Requisição simulada a uma API protegida; compare autorização válida e ausência de credencial.</p><div class="case-actions"><button type="button" class="btn outline" data-open-demo="api">Experimentar ↗</button></div></div></article><article class="case project" data-case-category="apps"><div class="case-visual mini-visual" aria-hidden="true"><div class="phone order-phone"><div class="phone-notch"></div><div class="phone-date">PEDIDO / CATÁLOGO</div><div class="phone-title">pedido<i>.</i></div><div class="phone-item">Produto A · R$ 35</div><div class="phone-item">Produto B · R$ 59</div><div class="phone-item"><b>Carrinho →</b></div></div></div><div class="case-copy"><div class="case-top"><span class="badge">DEMO LOCAL</span></div><h3>Pedido direto</h3><p>Catálogo, carrinho e resumo de compra local, sem transações ou pagamentos.</p><div class="case-actions"><button type="button" class="btn outline" data-open-demo="orders">Experimentar ↗</button></div></div></article></div></div>
+</div>
+<div class="scene-next"><a href="#processo">Processo <span aria-hidden="true">↓</span></a></div></section>
+
+<section class="section" id="processo" data-world="mars" aria-labelledby="processTitle"><div class="wrap">
+<div class="planet-intro"><div class="section-head reveal"><div><span class="eyebrow"><span class="section-no">03</span>Processo</span><h2 id="processTitle">Clareza antes do <em class="editorial-underline">código.<svg viewBox="0 0 260 18" aria-hidden="true" preserveAspectRatio="none"><path d="M4 13C70 1 152 3 256 8"/></svg></em></h2></div><p data-i18n="process.description">Uma conversa direta, decisões documentadas e aprovações durante o desenvolvimento.</p></div><figure class="world-globe " data-planet="mars">
+<div class="planet-stage"><canvas class="planet-canvas" width="320" height="320" tabindex="0" role="img" aria-label="Globo de Marte. Arraste para girar ou use as setas. Home recentraliza." title="Arraste para girar · use as setas do teclado"></canvas></div>
+<figcaption><span class="planet-name">Marte</span><span class="planet-controls">Arraste para girar <button type="button" class="globe-reset" title="Recentralizar globo" aria-label="Recentralizar globo de Marte">↺</button></span></figcaption>
+</figure></div>
+<div class="process-list">
+<article class="process-step reveal"><span class="index"><span class="index-num">01</span> / DESCOBERTA</span><h3>Entender</h3><p>Objetivos, público, funcionalidades e limites do projeto.</p></article>
+<article class="process-step reveal"><span class="index"><span class="index-num">02</span> / PROPOSTA</span><h3>Definir</h3><p>Escopo, investimento, prazo, contrato e condições de pagamento.</p></article>
+<article class="process-step reveal"><span class="index"><span class="index-num">03</span> / CONSTRUÇÃO</span><h3>Desenvolver</h3><p>Entregas por etapa, demonstrações e ajustes acordados.</p></article>
+<article class="process-step reveal"><span class="index"><span class="index-num">04</span> / ENTREGA</span><h3>Transferir</h3><p>Publicação, documentação e transferência dos acessos conforme contrato.</p></article>
+</div></div><div class="scene-next"><a href="#investimento">Investimento <span aria-hidden="true">↓</span></a></div></section>
+
+<section class="section" id="investimento" data-world="jupiter" aria-labelledby="pricingTitle"><div class="wrap">
+<div class="planet-intro"><div class="section-head reveal"><div><span class="eyebrow"><span class="section-no">04</span>Investimento</span><h2 id="pricingTitle">Um ponto de partida. <em>Um escopo claro.</em></h2></div><p data-i18n="pricing.description">Escolha uma categoria e compare as referências. O orçamento final depende da complexidade e dos entregáveis.</p></div><figure class="world-globe " data-planet="jupiter">
+<div class="planet-stage"><canvas class="planet-canvas" width="320" height="320" tabindex="0" role="img" aria-label="Globo de Júpiter. Arraste para girar ou use as setas. Home recentraliza." title="Arraste para girar · use as setas do teclado"></canvas></div>
+<figcaption><span class="planet-name">Júpiter</span><span class="planet-controls">Arraste para girar <button type="button" class="globe-reset" title="Recentralizar globo" aria-label="Recentralizar globo de Júpiter">↺</button></span></figcaption>
+</figure></div>
+<div class="price-shell">
+<div id="priceTabs" class="tabs" role="tablist" aria-label="Categorias de investimento"></div>
+<div id="prices" class="price-grid" role="tabpanel" aria-labelledby="price-web" aria-live="polite" tabindex="0"></div>
+<p class="price-note">Valores de referência em reais; escopo final em proposta. Prazos estimados após aprovação do briefing e escopo. Domínio, hospedagem e serviços terceiros são orçados à parte quando aplicáveis.</p>
+<div class="pricing-questions"><details class="mini-faq"><summary>Posso parcelar?</summary><p>As condições e etapas de pagamento são combinadas na proposta, conforme o tamanho do projeto.</p></details><details class="mini-faq"><summary>Inclui hospedagem?</summary><p>A infraestrutura, domínio e serviços pagos são discriminados na proposta quando necessários.</p></details></div>
+</div>
+<div class="maintenance"><div><h3>Manutenção após o lançamento</h3><p>Ajustes, acompanhamento técnico e pequenas melhorias de acordo com o contrato.</p></div><div><span class="small">A partir de</span><div class="cost">R$ 99/mês</div></div><button type="button" class="btn outline" data-brief data-service="Manutenção mensal">Consultar plano <span aria-hidden="true">↗</span></button></div>
+</div><div class="scene-next"><a href="#faq">FAQ <span aria-hidden="true">↓</span></a></div></section>
+
+<section class="section" id="faq" data-world="saturn" aria-labelledby="faqTitle"><div class="wrap faq-layout">
+<div class="reveal"><span class="eyebrow"><span class="section-no">05</span>FAQ</span><h2 id="faqTitle">Antes de <em>começarmos.</em></h2><figure class="world-globe inset-globe" data-planet="saturn">
+<div class="planet-stage"><canvas class="planet-canvas" width="320" height="320" tabindex="0" role="img" aria-label="Globo de Saturno. Arraste para girar ou use as setas. Home recentraliza." title="Arraste para girar · use as setas do teclado"></canvas></div>
+<figcaption><span class="planet-name">Saturno</span><span class="planet-controls">Arraste para girar <button type="button" class="globe-reset" title="Recentralizar globo" aria-label="Recentralizar globo de Saturno">↺</button></span></figcaption>
+</figure></div>
+<div class="faq-list">
+<details><summary>Preciso contratar hospedagem e domínio?</summary><p>Depende do projeto. O domínio fica em seu nome, e a proposta discrimina os custos de hospedagem e serviços pagos.</p></details>
+<details><summary>Posso contratar apenas uma correção ou integração?</summary><p>Sim. A avaliação técnica define o esforço, os acessos necessários e a viabilidade antes da contratação.</p></details>
+<details><summary>O aplicativo será publicado nas lojas?</summary><p>A publicação pode integrar a proposta. Taxas, contas de desenvolvedor e aprovação pela App Store e Google Play são fatores externos.</p></details>
+<details><summary>Como funcionam os ajustes após a entrega?</summary><p>As revisões incluídas são definidas por contrato. Funcionalidades adicionais e manutenção podem ser contratadas separadamente.</p></details>
+<details><summary>Você atende clientes de outros países?</summary><p>O atendimento é remoto. Idioma, moeda, disponibilidade e condições contratuais são combinados previamente.</p></details>
+</div></div><div class="scene-next"><a href="#sobre">Sobre <span aria-hidden="true">↓</span></a></div></section>
+
+<section class="section" id="sobre" data-world="uranus" aria-labelledby="aboutTitle"><div class="wrap about about-v8">
+<div class="about-copy reveal"><span class="eyebrow"><span class="section-no">06</span>Sobre</span><h2 id="aboutTitle">Fernando Holtz. <em>De ponta a ponta.</em></h2><p data-i18n="about.description">Desenvolvedor Full Stack e professor de tecnologia. Trabalho com aplicações web e mobile, APIs, integrações e segurança aplicada, combinando engenharia de software e comunicação clara.</p><div class="stack" aria-label="Tecnologias"><span>React / Next.js</span><span>React Native / Expo</span><span>Python</span><span>SQL</span><span>Supabase</span><span>Firebase</span><span>Apps Script</span></div></div>
+<figure class="world-globe inset-globe" data-planet="uranus">
+<div class="planet-stage"><canvas class="planet-canvas" width="320" height="320" tabindex="0" role="img" aria-label="Globo de Urano. Arraste para girar ou use as setas. Home recentraliza." title="Arraste para girar · use as setas do teclado"></canvas></div>
+<figcaption><span class="planet-name">Urano</span><span class="planet-controls">Arraste para girar <button type="button" class="globe-reset" title="Recentralizar globo" aria-label="Recentralizar globo de Urano">↺</button></span></figcaption>
+</figure>
+<div class="principles reveal"><div class="principle"><strong>Arquitetura proporcional</strong><p>Ferramentas escolhidas conforme o problema e o orçamento.</p></div><div class="principle"><strong>Propriedade e autonomia</strong><p>Contas em nome do cliente e transferência dos acessos conforme contrato.</p></div><div class="principle"><strong>Privacidade e continuidade</strong><p>Permissões, documentação e cuidado com os dados desde o planejamento.</p></div></div>
+</div><div class="scene-next"><a href="#contato">Contato <span aria-hidden="true">↓</span></a></div></section>
+
+<section class="section" id="contato" data-world="neptune" aria-labelledby="contactTitle"><div class="wrap contact">
+<div class="contact-copy reveal"><span class="eyebrow"><span class="section-no">07</span>Contato</span><h2 id="contactTitle">Vamos construir <em>algo útil.</em></h2><p data-i18n="contact.description">Não é necessário ter tudo definido. Conte o que precisa resolver, quais são seus objetivos e vamos entender o caminho.</p><figure class="world-globe inset-globe" data-planet="neptune">
+<div class="planet-stage"><canvas class="planet-canvas" width="320" height="320" tabindex="0" role="img" aria-label="Globo de Netuno. Arraste para girar ou use as setas. Home recentraliza." title="Arraste para girar · use as setas do teclado"></canvas></div>
+<figcaption><span class="planet-name">Netuno</span><span class="planet-controls">Arraste para girar <button type="button" class="globe-reset" title="Recentralizar globo" aria-label="Recentralizar globo de Netuno">↺</button></span></figcaption>
+</figure></div>
+<div class="contact-panel reveal"><div class="contact-profile">
+ <img src="assets/images/fernando-holtz.webp" alt="Retrato profissional de Fernando Holtz Ventura" width="1122" height="1402" loading="lazy" decoding="async">
+ <div class="profile-copy"><h3>Fernando Holtz Ventura</h3>
+ <p class="profile-role">Desenvolvedor Full Stack e professor de tecnologia.</p>
+ <p class="profile-short">Aplicações web e mobile, APIs e segurança aplicada.</p></div>
+</div><p id="contactDescription">Entre em contato diretamente por um dos canais abaixo.</p><div id="contactLinks" class="contact-links"><a id="contactWhatsapp" class="btn primary" href="https://wa.me/5541920025469?text=Ol%C3%A1%2C%20Fernando%21%20Conheci%20a%20holtz.%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer"><span class="contact-label"><svg class="contact-icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg>WhatsApp</span><span aria-hidden="true">↗</span></a><a id="contactEmail" class="btn outline" href="mailto:fernandoholtzventura@gmail.com"><span class="contact-label"><svg class="contact-icon" aria-hidden="true" focusable="false"><use href="#i-email"/></svg>E-mail</span><span aria-hidden="true">↗</span></a><a id="contactLinkedin" class="btn outline" href="https://www.linkedin.com/in/fernando-holtz-ventura-9b964a91/" target="_blank" rel="noopener noreferrer"><span class="contact-label"><svg class="contact-icon" aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg>LinkedIn</span><span aria-hidden="true">↗</span></a></div><div class="contact-optional"><p id="briefOptional">Prefere organizar as informações antes?</p><button type="button" class="btn outline" data-brief>Gerar briefing e baixar .txt <span aria-hidden="true">↗</span></button><p class="small" style="margin-top:8px">O resumo é gerado localmente no navegador.</p></div></div>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap">
+<div class="footer-top">
+<div class="footer-brand"><a class="brand" href="#inicio" aria-label="holtz., início"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="var(--gold)" stroke-width="1.2"/><path d="M13 28V12M13 21h14M27 12v16" fill="none" stroke="var(--ink)" stroke-width="2.3" stroke-linecap="round"/><circle cx="32" cy="8" r="2.6" fill="var(--accent)"/></svg><span>holtz<span class="brand-dot">.</span></span></a><p>Estúdio digital independente. Design, desenvolvimento e tecnologia com propósito.</p><p class="footer-meta" id="footerLocation">Feito em Colombo, PR · UTC-3</p></div>
+<nav aria-label="Navegação do rodapé"><h2 class="footer-heading">Explore</h2><div class="footer-nav"><a href="#solucoes">Serviços</a><a href="#portfolio">Portfólio</a><a href="#investimento">Investimento</a><a href="#faq">FAQ</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></div></nav>
+<div class="footer-contact"><h2 class="footer-heading">Vamos conversar</h2><div class="footer-links" id="footerContacts"><a id="footerEmail" class="social-link" href="mailto:fernandoholtzventura@gmail.com" aria-label="Enviar e-mail" title="Enviar e-mail"><svg class="contact-icon" aria-hidden="true" focusable="false"><use href="#i-email"/></svg></a><a id="footerWhatsapp" class="social-link" href="https://wa.me/5541920025469?text=Ol%C3%A1%2C%20Fernando%21%20Conheci%20a%20holtz.%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." aria-label="Conversar pelo WhatsApp" title="Conversar pelo WhatsApp" target="_blank" rel="noopener noreferrer"><svg class="contact-icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg></a><a id="footerLinkedin" class="social-link" href="https://www.linkedin.com/in/fernando-holtz-ventura-9b964a91/" aria-label="Abrir LinkedIn" title="Abrir LinkedIn" target="_blank" rel="noopener noreferrer"><svg class="contact-icon" aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg></a></div></div>
+</div>
+<div class="footer-bottom"><p>© <span id="footerYear">2026</span> Fernando Holtz</p><a class="footer-legal" href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm" data-privacy aria-haspopup="dialog"><svg class="contact-icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>Privacidade e proteção de dados · LGPD</a><div class="footer-tools"><button id="starToggle" type="button" class="btn link" aria-pressed="true">Ocultar pontos de luz</button><details class="footer-changes"><summary>O que mudou</summary><ul><li>Dez meteoros a cada três segundos, do topo até a saída da tela.</li><li>Sistema Solar interativo em toda a navegação, com mapa ampliado e atalhos dos planetas.</li><li>Sol presente durante toda a navegação.</li><li>Contatos por ícones e aviso de privacidade.</li><li>Contornos mais legíveis e meteoro incandescente nas bordas ao passar o mouse.</li></ul></details></div></div>
+<p class="planet-credit"><a href="https://ssi.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">Texturas: Solar System Scope</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <a href="https://science.nasa.gov/svs/hubble-maps-jupiter-in-4k-ultra-hd/" target="_blank" rel="noopener noreferrer">Mapa de Júpiter: NASA/ESA Hubble, OPAL 2015</a>. As cores e as nuvens de Urano e Netuno são aproximações visuais inspiradas em observações, não mapas meteorológicos atuais. Escalas, órbitas aparentes e velocidades são ilustrativas.</p>
+</div></footer>
+
+
+
+<dialog id="privacyDialog" class="dialog" aria-labelledby="privacyTitle">
+<div class="dialog-head"><h2 id="privacyTitle" tabindex="-1">Privacidade e proteção de dados.</h2><button class="iconbtn" type="button" data-close aria-label="Fechar aviso de privacidade">×</button></div>
+<div class="dialog-body privacy-content">
+<p>Este aviso explica como a holtz., estúdio digital independente de Fernando Holtz Ventura, trata dados pessoais nesta página, nos termos da Lei Geral de Proteção de Dados (LGPD), Lei nº 13.709/2018.</p>
+<section><h3>Dados e finalidade</h3><p>O briefing pode incluir seu nome, e-mail, informações do projeto e orçamento estimado. O resumo é gerado no próprio navegador e não é enviado automaticamente. Se você decidir compartilhá-lo por um canal de contato, os dados recebidos poderão ser tratados para responder à solicitação, elaborar propostas e dar continuidade à contratação, quando aplicável.</p></section>
+<section><h3>Navegação e serviços externos</h3><p>O código desta página não instala cookies de rastreamento nem usa ferramentas de análise de visitantes. As fontes externas e os canais de contato, como WhatsApp, LinkedIn e o serviço de e-mail utilizado, podem tratar dados de acordo com suas próprias políticas. A hospedagem também poderá registrar dados técnicos de acesso, conforme o serviço adotado.</p></section>
+<section><h3>Conservação e segurança</h3><p>As informações compartilhadas devem ser limitadas ao necessário para o atendimento, eventual contratação e cumprimento de obrigações legais. Evite incluir senhas, documentos pessoais ou outros dados sensíveis no primeiro contato.</p></section>
+<section><h3>Seus direitos</h3><p>Você pode solicitar informações sobre o tratamento, acesso e correção dos seus dados, bem como a eliminação, entre outros direitos previstos na LGPD, quando aplicáveis. Para exercer esses direitos, use o canal de e-mail abaixo.</p></section>
+<p><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm" target="_blank" rel="noopener noreferrer">Consultar a Lei nº 13.709/2018 no Planalto ↗</a></p>
+<div class="dialog-actions"><a class="btn outline" id="privacyEmail" href="mailto:fernandoholtzventura@gmail.com?subject=Privacidade%20e%20LGPD"><svg class="contact-icon" aria-hidden="true" focusable="false"><use href="#i-email"/></svg>Contato sobre privacidade</a><button class="btn" type="button" data-close>Fechar</button></div>
+</div></dialog>
+
+<dialog id="caseDialog" class="dialog" aria-labelledby="caseTitle"><div class="dialog-head"><h2 id="caseTitle" tabindex="-1">Estudo de caso</h2><button type="button" class="iconbtn" data-close aria-label="Fechar estudo de caso">×</button></div><div class="dialog-body"><div class="dialog-intro"><span class="badge">Conceito demonstrativo</span></div><p id="caseIntro"></p><div class="narrative" id="caseNarrative"></div><div class="dialog-actions"><button type="button" class="btn outline" id="caseBrief">Conversar sobre uma solução semelhante ↗</button><button type="button" class="btn" id="caseDemo" hidden>Experimentar demonstração</button></div></div></dialog>
+
+<dialog id="demoDialog" class="dialog" aria-labelledby="demoTitle"><div class="dialog-head"><h2 id="demoTitle" tabindex="-1">Demonstração</h2><button type="button" class="iconbtn" data-close aria-label="Fechar demonstração">×</button></div><div class="dialog-body"><div class="dialog-intro"><span class="badge">Simulação local</span></div><p id="demoDescription"></p><div class="demo-panel" id="demoContent"></div><p id="demoStatus" class="demo-status" role="status" aria-live="polite" tabindex="-1"></p><div class="dialog-actions"><button class="btn outline" type="button" id="demoBrief" data-brief>Solicitar solução semelhante ↗</button></div></div></dialog>
+
+<dialog id="briefDialog" class="dialog" aria-labelledby="briefTitle">
+<div class="dialog-head"><h2 id="briefTitle" tabindex="-1">Seu projeto começa aqui.</h2><button class="iconbtn" type="button" data-close aria-label="Fechar briefing">×</button></div>
+<div class="dialog-body"><p>Preencha o objetivo e os dados necessários. Você pode revisar, copiar ou baixar o resumo antes de compartilhar.</p>
+<form id="briefForm" class="form" novalidate>
+<div class="form-grid">
+<div class="field"><label for="briefName">Nome ou empresa</label><input id="briefName" name="name" autocomplete="name" required aria-describedby="nameHelp nameError" placeholder="Seu nome"><span id="nameHelp" class="field-help">Obrigatório.</span><span id="nameError" class="field-error" hidden></span></div>
+<div class="field"><label for="briefEmail">Seu e-mail</label><input id="briefEmail" type="email" name="email" autocomplete="email" aria-describedby="emailHelp emailError" placeholder="voce@empresa.com"><span id="emailHelp" class="field-help">Opcional, para facilitar o retorno.</span><span id="emailError" class="field-error" hidden></span></div>
+<div class="field"><label for="briefService">Tipo de solução</label><select id="briefService" name="service" aria-describedby="serviceHelp"><option>Outro / ainda não sei</option><option>Site ou landing page</option><option>Aplicativo mobile</option><option>Sistema web / CRM</option><option>APIs e integrações</option><option>Dados e automação</option><option>Segurança e privacidade</option><option>Manutenção mensal</option></select><span id="serviceHelp" class="field-help">Escolha a categoria mais próxima.</span></div>
+<div class="field"><label for="briefBudget">Investimento aproximado</label><select id="briefBudget" name="budget" aria-describedby="budgetHelp"><option>A definir</option><option>Até R$ 650</option><option>R$ 650 – 1.500</option><option>R$ 1.500 – 3.000</option><option>R$ 3.000 – 8.000</option><option>Acima de R$ 8.000</option></select><span id="budgetHelp" class="field-help">Pode ser ajustado na conversa.</span></div>
+<div class="field wide"><label for="briefGoal">Objetivo ou necessidade</label><textarea id="briefGoal" name="goal" required aria-describedby="goalHelp goalError" placeholder="O que deseja construir ou melhorar?"></textarea><span id="goalHelp" class="field-help">Obrigatório; descreva brevemente o que precisa.</span><span id="goalError" class="field-error" hidden></span></div>
+</div><div class="dialog-actions"><button class="btn primary" type="submit">Gerar resumo</button><button class="btn" type="button" data-close>Cancelar</button></div>
+</form>
+<section class="brief-result" id="briefResult" hidden aria-labelledby="resultTitle" aria-live="polite"><h3 id="resultTitle" tabindex="-1">✓ Resumo pronto</h3><dl id="briefPreview"></dl><p class="brief-note">Revise os dados antes de compartilhar. Nenhuma informação foi enviada.</p><div class="dialog-actions"><a class="btn outline" id="sendBrief" hidden>Enviar por e-mail ↗</a><button class="btn" type="button" id="copyBrief">Copiar texto</button><button class="btn" type="button" id="saveBrief">Baixar .txt</button></div><p id="briefFeedback" class="brief-note" role="status" aria-live="polite"></p></section>
+</div></dialog>
+<script defer src="assets/js/site.js"></script>
+
+<script defer src="assets/js/planets.js"></script>
+</body>
+</html>
