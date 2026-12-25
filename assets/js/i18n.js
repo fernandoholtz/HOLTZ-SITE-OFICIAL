@@ -1900,6 +1900,18 @@ const translations=Object.freeze({
  "R$ 3.000 – 8.000": [
   "R$ 3,000 – 8,000",
   "R$ 3.000 – 8.000"
+ ],
+ "Assistente virtual": [
+  "Virtual assistant",
+  "Asistente virtual"
+ ],
+ "O chatbot é automatizado, não generativo, e responde apenas sobre o conteúdo comercial do site. As mensagens são processadas localmente e mantidas temporariamente nesta página, sem envio a um provedor de IA ou armazenamento persistente. Você pode limpar a conversa e usar o assistente sem fornecer nome, e-mail ou telefone. O contato humano é opcional; apenas a mensagem revisada por você será compartilhada se escolher um canal de contato.": [
+  "The chatbot is automated, non-generative, and answers only about the commercial content of this site. Messages are processed locally and kept temporarily on this page, without being sent to an AI provider or stored persistently. You can clear the conversation and use the assistant without providing a name, email or telephone number. Human contact is optional; only the message you review will be shared if you choose a contact channel.",
+  "El chatbot es automatizado, no generativo, y responde únicamente sobre el contenido comercial de este sitio. Los mensajes se procesan localmente y se conservan temporalmente en esta página, sin enviarlos a un proveedor de IA ni almacenarlos de forma persistente. Puedes borrar la conversación y usar el asistente sin dar nombre, correo o teléfono. El contacto humano es opcional; solo se compartirá el mensaje que revises si eliges un canal de contacto."
+ ],
+ "Assistente virtual local para dúvidas sobre serviços, sem custos de API.": [
+  "Local virtual assistant for service questions, with no API costs.",
+  "Asistente virtual local para dudas sobre servicios, sin costes de API."
  ]
 });
 const localeOptions=Object.freeze(['pt-BR','en','es']);
