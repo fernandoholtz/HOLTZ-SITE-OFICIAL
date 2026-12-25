@@ -18,7 +18,9 @@ const coarsePointer=matchMedia('(pointer: coarse)');
 const overlayOpen=()=>['dialogOpen','chatOpen','menuOpen'].some(key=>root.dataset[key]==='true');
 
 /* M1. Movimento */
-let motion=prefersReduced.matches?'calm':'orbit',motionExplicit=false;
+const economicalConnection=()=>navigator.connection?.saveData===true||['slow-2g','2g'].includes(navigator.connection?.effectiveType);
+const defaultMotion=()=>prefersReduced.matches||coarsePointer.matches||economicalConnection()?'calm':'orbit';
+let motion=defaultMotion(),motionExplicit=false;
 const root=document.documentElement;
 function setMotion(next,explicit=false){
  if(!['orbit','calm','paused'].includes(next))return;
@@ -40,7 +42,7 @@ function setMotion(next,explicit=false){
 }
 function bindMotion(){
  ['#motionSelect'].forEach(id=>$(id).addEventListener('change',e=>setMotion(e.currentTarget.value,true)));
- prefersReduced.addEventListener('change',e=>{if(!motionExplicit)setMotion(e.matches?'calm':'orbit')});
+ prefersReduced.addEventListener('change',e=>{if(!motionExplicit)setMotion(defaultMotion())});
 }
 
 /* M2. Cena multi-plano, meteoros e renderização */
@@ -509,6 +511,7 @@ function bindDialogs(){
    if(dialog.open)return;
    const origin=returnFocus.get(dialog),restore=restoreFocus.get(dialog)!==false;returnFocus.delete(dialog);restoreFocus.delete(dialog);
    if(!$('dialog[open]')){unlockBody();delete root.dataset.dialogOpen;root.style.removeProperty('--dialog-vv-top');root.style.removeProperty('--dialog-vv-height');refreshScene()}
+   if(dialog.id==='briefDialog')clearBrief();
    if(dialog.id==='demoDialog'){$('#demoContent').replaceChildren();$('#demoStatus').textContent=''}
    if(restore)queueMicrotask(()=>{if(!$('dialog[open]')){const target=origin?.isConnected&&origin.getClientRects().length?origin:$('.brand');target?.focus({preventScroll:true})}});
   });
@@ -527,18 +530,27 @@ function setFieldError(field,message){const error=$('#'+field.id.replace('brief'
 function validateField(name){
  const field=fields[name],value=field.value.trim();let result='';
  if(name==='email'&&value&&!field.validity.valid)result='Informe um endereço de e-mail válido.';
+ if(name==='name'&&value.length>120)result='Use até 120 caracteres.';
+ if(name==='goal'&&value.length>1200)result='Use até 1200 caracteres.';
  if(name==='goal'&&value.length<8)result='Descreva o objetivo com pelo menos 8 caracteres.';
  setFieldError(field,result);return !result;
 }
 Object.entries(fields).forEach(([name,field])=>field.addEventListener('input',()=>{if(field.getAttribute('aria-invalid')==='true')validateField(name)}));
+function clearBrief(){
+ briefForm.reset();briefResult.hidden=true;$('#briefPreview').replaceChildren();$('#briefFeedback').textContent='';
+ const send=$('#sendBrief');send.hidden=true;send.removeAttribute('href');
+ briefText='';briefPlan='';briefTerm='';Object.values(fields).forEach(field=>setFieldError(field,''));
+}
+function invalidateBrief(){
+ briefResult.hidden=true;briefText='';$('#briefPreview').replaceChildren();const send=$('#sendBrief');send.hidden=true;send.removeAttribute('href');
+}
 function openBrief(trigger,service='',plan='',term=''){
- const origin=switchOrigin(trigger);briefForm.reset();briefResult.hidden=true;$('#briefFeedback').textContent='';briefText='';briefPlan=plan;briefTerm=term;
- Object.values(fields).forEach(field=>setFieldError(field,''));
+ const origin=switchOrigin(trigger);clearBrief();briefPlan=plan;briefTerm=term;
  const select=$('#briefService');if(Array.from(select.options).some(option=>option.value===service))select.value=service;
  showDialog($('#briefDialog'),origin);if(!coarsePointer.matches)fields.name.focus({preventScroll:true});
 }
-$('#briefService').addEventListener('change',()=>{briefPlan='';briefTerm='';briefResult.hidden=true;briefText=''});
-briefForm.addEventListener('input',()=>{if(!briefResult.hidden){briefResult.hidden=true;briefText=''}});
+$('#briefService').addEventListener('change',()=>{briefPlan='';briefTerm='';invalidateBrief()});
+briefForm.addEventListener('input',()=>{if(!briefResult.hidden)invalidateBrief()});
 briefForm.addEventListener('submit',event=>{
  event.preventDefault();const invalid=Object.keys(fields).filter(name=>!validateField(name));
  if(invalid.length){fields[invalid[0]].focus();return}
@@ -570,11 +582,18 @@ $('#saveBrief').addEventListener('click',()=>{
  if(!briefText)return;
  const url=URL.createObjectURL(new Blob([briefText],{type:'text/plain;charset=utf-8'})),link=node('a');link.href=url;link.download='briefing-holtz.txt';document.body.append(link);link.click();link.remove();$('#briefFeedback').textContent=t('Arquivo preparado para download.');setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
+$('#clearLocalData').addEventListener('click',()=>{
+ let erased=true;try{localStorage.removeItem('holtz.locale')}catch{erased=false}
+ clearBrief();document.dispatchEvent(new Event('holtz:clear-local-data'));
+ $('#localDataStatus').textContent=t(erased?'Dados locais apagados. Arquivos já baixados ou mensagens enviadas não são afetados.':'Não foi possível apagar a preferência do navegador. A conversa e o formulário foram limpos.');
+});
 function configureContacts(){
  const channels={Whatsapp:whatsappLink(),Email:mailLink(t('Novo projeto — holtz.'),t(contactMessage)),Linkedin:studio.linkedin};
  for(const [key,href] of Object.entries(channels)){
   $('#contact'+key).href=href;$('#footer'+key).href=href;
  }
+ $('#privacyStandalone').href='privacidade.html#'+holtzLocale.locale;
+ $('.footer-legal').href='privacidade.html#'+holtzLocale.locale;
  $('#privacyEmail').href=mailLink(t('Privacidade e LGPD'),t('Olá, Fernando! Gostaria de solicitar informações sobre privacidade e proteção de dados.'));
  $('#briefOptional').textContent=t('Prefere gerar um resumo antes de entrar em contato?');
  $('#footerLocation').textContent=t('Feito em ')+studio.city+' · '+studio.timezone;

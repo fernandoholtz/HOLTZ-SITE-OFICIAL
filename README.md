@@ -1,6 +1,6 @@
 # holtz. — Estúdio digital independente
 
-Site comercial de Fernando Holtz Ventura. Versão de homologação v0.4.1, baseada no protótipo aprovado em 25/12/2026.
+Site comercial de Fernando Holtz Ventura. Versão de homologação v0.5.0, baseada no protótipo aprovado em 25/12/2026.
 
 ## Executar localmente
 
@@ -24,6 +24,8 @@ Acesse http://localhost:8000. Utilize HTTP local em vez de abrir o HTML via `fil
 - `assets/js/chat-viewport.js`: acompanha a área visível (VisualViewport) durante a digitação móvel e mantém o campo de envio acessível.
 - `assets/js/planets.js`: projeção esférica interativa, WebGL e alternativa Canvas 2D.
 - `assets/planets/`: texturas locais, carregadas conforme a visibilidade dos planetas.
+- `assets/fonts/`: fontes locais WOFF2 com licenças OFL, subconjuntos latino/latino estendido.
+- `privacidade.html`: aviso de privacidade acessível sem JavaScript, PT/EN/ES.
 - `assets/images/`: retrato, campo estelar e favicon aprovados.
 - `tests/check.py`: verificação de integridade dos recursos, navegação e seções.
 - `tests/chat.cjs`: testes unitários de perguntas, contexto, privacidade e tentativas de manipulação.
@@ -56,14 +58,22 @@ node --check assets/js/planets.js
 Teste opcional em Chromium (em um clone local, com o servidor em execução):
 
 ```sh
-npm install --no-save playwright
-npx playwright install chromium
+npm install --no-save playwright axe-core
+npx playwright install chromium webkit firefox
 node tests/smoke.cjs
 node tests/chat-smoke.cjs
 node tests/mobile.cjs
+node tests/security.cjs
+node tests/accessibility.cjs
+node tests/performance.cjs
+node tests/cross-browser.cjs
 ```
 
 Use BASE_URL para testar uma URL diferente. Os dados das demonstrações são ilustrativos; nenhum pedido, reserva, pagamento ou requisição de API real é efetuado. O briefing é produzido no navegador e só sai dele quando o visitante decide compartilhar por e-mail. O chat local não usa IA generativa, não faz chamadas externas, não salva transcrições e não exige dados pessoais. O visitante pode limpar a conversa e escolher compartilhar uma mensagem revisada pelo WhatsApp ou e-mail. Os links de contato existentes no protótipo foram mantidos.
+
+## Homologação v0.5.0
+
+A [revisão técnica e roteiro de homologação](docs/homologacao-v0.5.0.md) reúne controles de segurança, privacidade, acessibilidade, desempenho, seleção de domínio e e-mail e pendências de aprovação. O site continua público para testes com noindex.
 
 ## Antes do lançamento comercial
 

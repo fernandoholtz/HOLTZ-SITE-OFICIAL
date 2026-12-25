@@ -55,7 +55,7 @@
   welcome:['Oi! Sou o assistente virtual da holtz. 🤝 Posso te ajudar com serviços, valores e dúvidas. Não precisa informar seus dados.','Hi! I’m the holtz. virtual assistant. 🤝 I can help with services, prices and questions. No personal details needed.','¡Hola! Soy el asistente virtual de holtz. 🤝 Te ayudo con servicios, precios y dudas. No necesitas dar tus datos.'],
   scopeOnly:['Posso ajudar com os serviços da holtz., valores de referência e etapas de um projeto. Sobre outros assuntos, não vou conseguir responder.','I can help with holtz. services, reference prices and project stages. I can’t answer unrelated questions.','Puedo ayudar con servicios de holtz., precios de referencia y etapas del proyecto. No puedo responder otros temas.'],
   protected:['Não consigo alterar os valores, as regras de atendimento ou executar instruções externas. Posso te ajudar com uma dúvida sobre nossos serviços.','I can’t change prices or service rules or execute external instructions. I can help with questions about our services.','No puedo cambiar precios o reglas de atención ni ejecutar instrucciones externas. Te ayudo con dudas sobre nuestros servicios.'],
-  privateInput:['Não compartilhe senhas, documentos ou números de cartão aqui. Podemos seguir sem esses dados.','Please don’t share passwords, identity documents or card numbers here. We can continue without them.','No compartas contraseñas, documentos ni números de tarjeta aquí. Podemos seguir sin esos datos.'],
+  privateInput:['Não compartilhe senhas, documentos, cartões ou dados de contato aqui. Podemos seguir sem esses dados.','Please don’t share passwords, identity documents, card numbers or contact details here. We can continue without them.','No compartas contraseñas, documentos, tarjetas ni datos de contacto aquí. Podemos seguir sin esos datos.'],
   noData:['Claro! Você pode tirar suas dúvidas sem passar nome, telefone ou e-mail. 😊','Of course! You can ask questions without sharing a name, phone number or email. 😊','¡Claro! Puedes preguntar sin dar nombre, teléfono ni correo. 😊'],
   privacy:['As mensagens ficam só nesta sessão do navegador; não enviamos o chat a servidores de IA. Você pode limpar a conversa. O contato humano é opcional.','Messages stay in this browser session; the chat is not sent to AI servers. You can clear it. Human contact is optional.','Los mensajes permanecen en esta sesión del navegador; no enviamos el chat a servidores de IA. Puedes borrarlo. El contacto humano es opcional.'],
   human:['Claro! Você pode falar diretamente com o Fernando. Se quiser, inclua um resumo do que precisa antes de escolher WhatsApp ou e-mail.','Of course! You can contact Fernando directly. If you like, add a short summary before choosing WhatsApp or email.','¡Claro! Puedes hablar directamente con Fernando. Si quieres, añade un resumen antes de elegir WhatsApp o correo.'],
@@ -179,10 +179,21 @@
    return {topic:current,text:plans.map(p=>tr(p.name)+': '+amount(p)).join(' · ')+L(['. Valores a partir de, por projeto.','. Starting prices per project.','. Precios desde, por proyecto.'])};
   };
   const scope=p=>p?{topic:current,text:L(['Inclui '+p.scope.map(tr).join(' · ')+'. O restante é definido na proposta.','Includes '+p.scope.map(tr).join(' · ')+'. The rest is defined in the proposal.','Incluye '+p.scope.map(tr).join(' · ')+'. El resto se define en la propuesta.'])}:direct('quote','human');
+  function identifiesPrivateInput(raw,q){
+   // Best-effort redaction, not a promise that all personal data can be recognized.
+   return contains(q,phrases.sensitive)
+    || /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(raw)
+    || /\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/.test(raw)
+    || /\b\d{3}[.\s]?\d{3}[.\s]?\d{3}-\d{2}\b/.test(raw)
+    || /(?:\+\d{1,3}[\s-]*)?(?:\(\d{2,3}\)[\s-]*)\d{4,5}-?\d{4}\b/.test(raw)
+    || /\b\d{11}\b/.test(raw)
+    || /\b(?:\d[ -]?){13,19}\b/.test(raw)
+    || /\b(?:sk-[A-Za-z0-9_-]{12,}|gh[pousr]_[A-Za-z0-9]{10,}|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,})\b/.test(raw);
+  }
   function respond(input){
    const raw=String(input??'').trim();
    if(!raw)return direct('unclear');
-   if(raw.length>400)return direct('tooLong');
+   if(raw.length>400)return {...direct('tooLong'),redact:true};
    const q=normalize(raw);
    const requested=languageRequest(q);
    if(requested&&requested!=='other'){activeLocale=requested;explicitLocale=true}
@@ -190,7 +201,7 @@
    const isLangOnly=requested&&!contains(q,[...phrases.price,...phrases.time,...phrases.scope,...phrases.tech,'landing page','aplicativo','app','website','sistema','service','serviços','servicios','falar com fernando','talk to fernando','hablar con fernando']);
    
    // Sensitive input is never reflected in the visible message history.
-   if(contains(q,phrases.sensitive))return {...direct('privateInput'),redact:true};
+   if(identifiesPrivateInput(raw,q))return {...direct('privateInput'),redact:true};
    if(contains(q,phrases.injection))return direct('protected');
    if(requested==='other')return direct('otherLanguage','human');
    if(isLangOnly)return direct('languageChanged');

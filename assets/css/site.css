@@ -1,3 +1,8 @@
+/* Fonts sourced from the Google Fonts OFL projects; local Latin/Latin-Extended subsets. */
+@font-face{font-family:"Fraunces";src:url("../fonts/fraunces.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("../fonts/fraunces-italic.woff2") format("woff2");font-weight:400 600;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url("../fonts/intertight.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("../fonts/jetbrains.woff2") format("woff2");font-weight:400 500;font-style:normal;font-display:swap}
 /* 01 — Tokens */
 :root {
   color-scheme:dark;
@@ -746,3 +751,22 @@ html[data-dialog-open="true"] .holtz-chat-launcher,html[data-menu-open="true"] .
  .dialog[open]{max-height:calc(var(--dialog-vv-height,100dvh) - 16px)}
  .dialog-head h2{font-size:22px}
 }
+
+/* v0.5 — focus, larger touch targets and readable legal content. */
+:root{--sub:#a7b7c2}
+:focus-visible{outline:2px solid #d9fff9!important;outline-offset:3px!important}
+#conteudo:focus{outline:none!important}
+#conteudo{scroll-margin-top:4px}
+[role="tab"],button,input,select,textarea,.btn{scroll-margin-block:calc(var(--header-offset) + 12px) 88px}
+.privacy-links{margin:0;padding-left:22px;display:grid;gap:8px}
+.privacy-content p,.privacy-content li{font-size:clamp(15px,1.4vw,17px);line-height:1.6}
+.privacy-content h3{font-size:19px;line-height:1.35}
+.privacy-content #localDataStatus:empty{display:none}
+.standalone-privacy{max-width:850px;padding-block:32px 68px}
+.standalone-privacy nav{margin-bottom:34px;display:flex;flex-wrap:wrap;gap:10px}
+.standalone-privacy a{color:#9de6d9;text-decoration:underline;text-underline-offset:3px}
+.standalone-privacy article{padding-block:35px;border-top:1px solid var(--line);scroll-margin-top:16px}
+.standalone-privacy h1{font-size:clamp(30px,6vw,48px);line-height:1.2}
+@media(pointer:coarse){.chat-icon-button,.chat-link-button,.chat-chip{min-height:44px}.chat-icon-button{min-width:44px}.chat-tiny .chat-icon-button,.chat-tiny .chat-link-button{min-height:32px;min-width:32px}}
+@media(forced-colors:active){:focus-visible{outline-color:Highlight!important}.btn,.tab,.holtz-chat,.chat-message{border:1px solid ButtonText!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}

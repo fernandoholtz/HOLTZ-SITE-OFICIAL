@@ -2,8 +2,8 @@
 <html lang="pt-BR" data-motion="calm">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; media-src 'self'; manifest-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#070c13">
@@ -13,12 +13,11 @@
 <meta property="og:description" content="Sites, aplicativos e sistemas desenvolvidos com clareza, precisão e atendimento direto.">
 
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/intertight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <title>holtz. — Estúdio digital independente</title>
-<link rel="stylesheet" href="assets/css/site.css?v=0.4.1">
-<link rel="stylesheet" href="assets/css/chat.css?v=0.4.1">
+<link rel="stylesheet" href="assets/css/site.css?v=0.5.0">
+<link rel="stylesheet" href="assets/css/chat.css?v=0.5.0">
 </head>
 <body>
 <a class="skip" href="#conteudo" data-i18n="nav.skip">Ir para o conteúdo</a>
@@ -55,14 +54,14 @@
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 4.7-3.6 7.5-8 9-4.4-1.5-8-4.3-8-9V6l8-3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.5 12 2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 <svg class="grain" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><filter id="grainFilter"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grainFilter)"/></svg>
-<noscript><link rel="stylesheet" href="assets/css/no-script.css?v=0.4.1"><p class="noscript">Os conteúdos comerciais continuam legíveis. A navegação orbital, os estudos de caso e o briefing interativo precisam de JavaScript.</p></noscript>
+<noscript><link rel="stylesheet" href="assets/css/no-script.css?v=0.5.0"><p class="noscript">Os conteúdos comerciais continuam legíveis. A navegação orbital, os estudos de caso e o briefing interativo precisam de JavaScript.</p></noscript>
 <header class="header"><div class="wrap navrow">
 <a class="brand" href="#inicio" aria-label="holtz., início">
 <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="var(--gold)" stroke-width="1.2"/><path d="M13 28V12M13 21h14M27 12v16" fill="none" stroke="var(--ink)" stroke-width="2.3" stroke-linecap="round"/><circle cx="32" cy="8" r="2.6" fill="var(--accent)"/></svg><span>holtz<span class="brand-dot">.</span></span>
 </a>
 <span class="header-context" id="activeSection">Início</span>
 <div class="actions">
-<select class="locale-select" id="localeSelect" aria-label="Idioma" title="Idioma"><option value="pt-BR" lang="pt-BR" data-no-translate>PT</option><option value="en" lang="en" data-no-translate>EN</option><option value="es" lang="es" data-no-translate>ES</option></select>
+<select class="locale-select" id="localeSelect" aria-label="Idioma do site" title="Idioma do site"><option value="pt-BR" lang="pt-BR" data-no-translate>PT</option><option value="en" lang="en" data-no-translate>EN</option><option value="es" lang="es" data-no-translate>ES</option></select>
 <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menu"><span>Menu</span><span class="menu-lines" aria-hidden="true"></span></button>
 <button class="btn desktop-cta" type="button" data-brief>Iniciar projeto <span aria-hidden="true">↗</span></button>
 </div>
@@ -72,7 +71,7 @@
 <button class="btn primary menu-brief" type="button" data-brief>Iniciar projeto ↗</button>
 </nav></div></header>
 <nav class="route-rail" aria-label="Navegar entre as seções"><a href="#inicio" aria-label="Início"><span aria-hidden="true">Início</span></a><a href="#solucoes" aria-label="Serviços"><span aria-hidden="true">Serviços</span></a><a href="#portfolio" aria-label="Portfólio"><span aria-hidden="true">Portfólio</span></a><a href="#processo" aria-label="Processo"><span aria-hidden="true">Processo</span></a><a href="#investimento" aria-label="Investimento"><span aria-hidden="true">Investimento</span></a><a href="#faq" aria-label="FAQ"><span aria-hidden="true">FAQ</span></a><a href="#sobre" aria-label="Sobre"><span aria-hidden="true">Sobre</span></a><a href="#contato" aria-label="Contato"><span aria-hidden="true">Contato</span></a></nav>
-<main id="conteudo">
+<main id="conteudo" tabindex="-1">
 <section class="hero" id="inicio" data-world="mercury" aria-labelledby="heroTitle">
 <div class="hero-copy">
 <span class="eyebrow" data-i18n="hero.kicker">Estúdio digital independente · Brasil</span>
@@ -198,7 +197,7 @@ Authorization: Bearer …
 <nav aria-label="Navegação do rodapé"><h2 class="footer-heading">Explore</h2><div class="footer-nav"><a href="#solucoes">Serviços</a><a href="#portfolio">Portfólio</a><a href="#investimento">Investimento</a><a href="#faq">FAQ</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></div></nav>
 <div class="footer-contact"><h2 class="footer-heading">Vamos conversar</h2><div class="footer-links" id="footerContacts"><a id="footerEmail" class="social-link" href="mailto:fernandoholtzventura@gmail.com" aria-label="Enviar e-mail" title="Enviar e-mail"><svg class="contact-icon" aria-hidden="true" focusable="false"><use href="#i-email"/></svg></a><a id="footerWhatsapp" class="social-link" href="https://wa.me/5541920025469?text=Ol%C3%A1%2C%20Fernando%21%20Conheci%20a%20holtz.%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." aria-label="Conversar pelo WhatsApp" title="Conversar pelo WhatsApp" target="_blank" rel="noopener noreferrer"><svg class="contact-icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp"/></svg></a><a id="footerLinkedin" class="social-link" href="https://www.linkedin.com/in/fernando-holtz-ventura-9b964a91/" aria-label="Abrir LinkedIn" title="Abrir LinkedIn" target="_blank" rel="noopener noreferrer"><svg class="contact-icon" aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg></a></div></div>
 </div>
-<div class="footer-bottom"><p>© <span id="footerYear">2026</span> Fernando Holtz</p><a class="footer-legal" href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm" data-privacy aria-haspopup="dialog"><svg class="contact-icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>Privacidade e proteção de dados · LGPD</a><div class="footer-tools"><button id="starToggle" type="button" class="btn link" aria-pressed="true">Ocultar pontos de luz</button><details class="footer-changes"><summary>O que mudou</summary><ul><li>Sete meteoros na abertura e três passagens sutis por minuto.</li><li>Sistema Solar interativo em toda a navegação, com mapa ampliado e atalhos dos planetas.</li><li>Português, inglês e espanhol disponíveis no seletor de idioma.</li><li>Contatos por ícones e aviso de privacidade.</li><li>Pausa automática das animações durante os diálogos.</li><li>Assistente virtual local para dúvidas sobre serviços, sem custos de API.</li><li>Chat ajustado à área visível acima do teclado em celulares.</li><li>Revisão móvel de menus, formulários e navegação; respostas comerciais ampliadas e idioma independente no chat.</li></ul></details></div></div>
+<div class="footer-bottom"><p>© <span id="footerYear">2026</span> Fernando Holtz</p><a class="footer-legal" href="privacidade.html" data-privacy aria-haspopup="dialog"><svg class="contact-icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>Privacidade e proteção de dados · LGPD</a><div class="footer-tools"><button id="starToggle" type="button" class="btn link" aria-pressed="true">Ocultar pontos de luz</button><details class="footer-changes"><summary>O que mudou</summary><ul><li>Sete meteoros na abertura e três passagens sutis por minuto.</li><li>Sistema Solar interativo em toda a navegação, com mapa ampliado e atalhos dos planetas.</li><li>Português, inglês e espanhol disponíveis no seletor de idioma.</li><li>Contatos por ícones e aviso de privacidade.</li><li>Pausa automática das animações durante os diálogos.</li><li>Assistente virtual local para dúvidas sobre serviços, sem custos de API.</li><li>Chat ajustado à área visível acima do teclado em celulares.</li><li>Revisão móvel de menus, formulários e navegação; respostas comerciais ampliadas e idioma independente no chat.</li></ul></details></div></div>
 <p class="planet-credit"><a href="https://ssi.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">Texturas: Solar System Scope</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <a href="https://science.nasa.gov/svs/hubble-maps-jupiter-in-4k-ultra-hd/" target="_blank" rel="noopener noreferrer">Mapa de Júpiter: NASA/ESA Hubble, OPAL 2015</a>. As cores e as nuvens de Urano e Netuno são aproximações visuais inspiradas em observações, não mapas meteorológicos atuais. Escalas, órbitas aparentes e velocidades são ilustrativas.</p>
 </div></footer>
 
@@ -207,15 +206,14 @@ Authorization: Bearer …
 <dialog id="privacyDialog" class="dialog" aria-labelledby="privacyTitle">
 <div class="dialog-head"><h2 id="privacyTitle" tabindex="-1">Privacidade e proteção de dados.</h2><button class="iconbtn" type="button" data-close aria-label="Fechar aviso de privacidade">×</button></div>
 <div class="dialog-body privacy-content">
-<p>Este aviso explica como a holtz., estúdio digital independente de Fernando Holtz Ventura, trata dados pessoais nesta página, nos termos da Lei Geral de Proteção de Dados (LGPD), Lei nº 13.709/2018.</p>
-<section><h3>Dados e finalidade</h3><p>O briefing pode incluir seu nome, e-mail, informações do projeto e orçamento estimado. O resumo é gerado no próprio navegador e não é enviado automaticamente. Se você decidir compartilhá-lo por um canal de contato, os dados recebidos poderão ser tratados para responder à solicitação, elaborar propostas e dar continuidade à contratação, quando aplicável.</p></section>
-<section><h3>Assistente virtual</h3><p>O chatbot é automatizado, não generativo, e responde apenas sobre o conteúdo comercial do site. As mensagens são processadas localmente e mantidas temporariamente nesta página, sem envio a um provedor de IA ou armazenamento persistente. Você pode limpar a conversa e usar o assistente sem fornecer nome, e-mail ou telefone. O contato humano é opcional; apenas a mensagem revisada por você será compartilhada se escolher um canal de contato.</p></section>
-<section><h3>Navegação e serviços externos</h3><p>O código desta página não instala cookies de rastreamento nem usa ferramentas de análise de visitantes. As fontes externas e os canais de contato, como WhatsApp, LinkedIn e o serviço de e-mail utilizado, podem tratar dados de acordo com suas próprias políticas. A hospedagem também poderá registrar dados técnicos de acesso, conforme o serviço adotado.</p></section>
-<section><h3>Conservação e segurança</h3><p>As informações compartilhadas devem ser limitadas ao necessário para o atendimento, eventual contratação e cumprimento de obrigações legais. Evite incluir senhas, documentos pessoais ou outros dados sensíveis no primeiro contato.</p></section>
-<section><h3>Seus direitos</h3><p>Você pode solicitar informações sobre o tratamento, acesso e correção dos seus dados, bem como a eliminação, entre outros direitos previstos na LGPD, quando aplicáveis. Para exercer esses direitos, use o canal de e-mail abaixo.</p></section>
-<p><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm" target="_blank" rel="noopener noreferrer">Consultar a Lei nº 13.709/2018 no Planalto ↗</a></p>
-<div class="dialog-actions"><a class="btn outline" id="privacyEmail" href="mailto:fernandoholtzventura@gmail.com?subject=Privacidade%20e%20LGPD"><svg class="contact-icon" aria-hidden="true" focusable="false"><use href="#i-email"/></svg>Contato sobre privacidade</a><button class="btn" type="button" data-close>Fechar</button></div>
-</div></dialog>
+<p class="small">Aviso de privacidade · atualizado em 25/12/2026</p><p>A holtz., estúdio digital independente de Fernando Holtz Ventura, é responsável pelo tratamento de dados pessoais que recebe diretamente. Este aviso explica o funcionamento do site de homologação e os seus direitos conforme a LGPD (Lei nº 13.709/2018).</p>
+<section><h3>O que fica no seu dispositivo</h3><p>O assistente é automatizado, não generativo. As mensagens ficam na memória da página, sem envio a uma API de IA. O briefing é gerado localmente: nome e e-mail são opcionais. Você pode limpar a conversa e os dados do formulário, ou fechar a página. Arquivos que você baixar e textos copiados ficam sob seu controle.</p></section>
+<section><h3>Preferências e navegação</h3><p>O site não instala cookies de publicidade, não usa analytics e não carrega fontes, scripts ou imagens de terceiros durante a navegação. Se você escolher outro idioma, o navegador pode guardar apenas essa preferência (holtz.locale) no armazenamento local. Você pode apagá-la pelo aviso interativo do site ou nas configurações do navegador. O GitHub Pages, que hospeda o site, pode processar dados técnicos de acesso, como endereço IP, conforme a sua política de privacidade.</p></section>
+<section><h3>Contato voluntário e finalidade</h3><p>Ao abrir WhatsApp, e-mail ou LinkedIn, você sai do ambiente local e utiliza um serviço externo, sujeito à política própria. Somente o texto que você decidir compartilhar é encaminhado pelo canal escolhido; não enviamos automaticamente o histórico do chat. Os dados recebidos são usados para responder, elaborar propostas, executar uma eventual contratação e cumprir obrigações legais, conforme a base legal aplicável, inclusive procedimentos preliminares a pedido do titular (art. 7º, V, da LGPD).</p></section>
+<section><h3>Conservação, compartilhamento e segurança</h3><p>O site não mantém uma base de conversas nem um cadastro de visitantes. As informações recebidas fora dele são conservadas pelo tempo necessário à finalidade do atendimento, à contratação e às obrigações legais ou ao exercício regular de direitos, conforme o caso. Serviços externos podem tratar dados em outros países. Evite informar senhas, documentos, dados bancários ou informações sensíveis no primeiro contato. Nenhuma medida de segurança elimina todos os riscos.</p></section>
+<section><h3>Seus direitos e canal de privacidade</h3><p>Você pode solicitar confirmação de tratamento, acesso, correção, informações de compartilhamento, anonimização, bloqueio ou eliminação, portabilidade, oposição e revogação do consentimento quando aplicáveis, nos termos da LGPD. Para exercer seus direitos ou tirar dúvidas, entre em contato por e-mail. Você também pode recorrer à ANPD, nos termos da legislação.</p></section><ul class="privacy-links"><li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Política de privacidade do GitHub <span aria-hidden="true">↗</span></a></li><li><a href="https://www.gov.br/anpd/pt-br" target="_blank" rel="noopener noreferrer">Autoridade Nacional de Proteção de Dados (ANPD) <span aria-hidden="true">↗</span></a></li><li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm" target="_blank" rel="noopener noreferrer">Consultar Lei nº 13.709/2018 (LGPD) <span aria-hidden="true">↗</span></a></li></ul><p><a id="privacyStandalone" href="privacidade.html">Abrir aviso em página independente</a></p><button class="btn outline" id="clearLocalData" type="button">Limpar conversa, formulário e preferência</button><p id="localDataStatus" role="status" aria-live="polite"></p>
+<div class="dialog-actions"><a class="btn outline" id="privacyEmail" href="mailto:fernandoholtzventura@gmail.com?subject=Privacidade%20e%20LGPD"><svg class="contact-icon" aria-hidden="true" focusable="false"><use href="#i-email"/></svg>Contato sobre privacidade</a><button class="btn" type="button" data-close>Fechar</button></div></div>
+</dialog>
 
 <dialog id="caseDialog" class="dialog" aria-labelledby="caseTitle"><div class="dialog-head"><h2 id="caseTitle" tabindex="-1">Estudo de caso</h2><button type="button" class="iconbtn" data-close aria-label="Fechar estudo de caso">×</button></div><div class="dialog-body"><div class="dialog-intro"><span class="badge">Conceito demonstrativo</span></div><p id="caseIntro"></p><div class="narrative" id="caseNarrative"></div><div class="dialog-actions"><button type="button" class="btn outline" id="caseBrief">Conversar sobre uma solução semelhante ↗</button><button type="button" class="btn" id="caseDemo" hidden>Experimentar demonstração</button></div></div></dialog>
 
@@ -224,13 +222,13 @@ Authorization: Bearer …
 <dialog id="briefDialog" class="dialog" aria-labelledby="briefTitle">
 <div class="dialog-head"><h2 id="briefTitle" tabindex="-1">Seu projeto começa aqui.</h2><button class="iconbtn" type="button" data-close aria-label="Fechar briefing">×</button></div>
 <div class="dialog-body"><p>Preencha o objetivo e os dados necessários. Você pode revisar, copiar ou baixar o resumo antes de compartilhar.</p>
-<form id="briefForm" class="form" novalidate>
+<form id="briefForm" class="form" autocomplete="off" novalidate>
 <div class="form-grid">
-<div class="field"><label for="briefName">Nome ou empresa</label><input id="briefName" name="name" autocomplete="name" aria-describedby="nameHelp nameError" placeholder="Seu nome"><span id="nameHelp" class="field-help">Opcional.</span><span id="nameError" class="field-error" hidden></span></div>
-<div class="field"><label for="briefEmail">Seu e-mail</label><input id="briefEmail" type="email" name="email" autocomplete="email" aria-describedby="emailHelp emailError" placeholder="voce@empresa.com"><span id="emailHelp" class="field-help">Opcional, para facilitar o retorno.</span><span id="emailError" class="field-error" hidden></span></div>
+<div class="field"><label for="briefName">Nome ou empresa</label><input id="briefName" name="name" maxlength="120" autocomplete="off" aria-describedby="nameHelp nameError" placeholder="Seu nome"><span id="nameHelp" class="field-help">Opcional.</span><span id="nameError" class="field-error" hidden></span></div>
+<div class="field"><label for="briefEmail">Seu e-mail</label><input id="briefEmail" type="email" name="email" maxlength="254" autocomplete="off" aria-describedby="emailHelp emailError" placeholder="voce@empresa.com"><span id="emailHelp" class="field-help">Opcional, para facilitar o retorno.</span><span id="emailError" class="field-error" hidden></span></div>
 <div class="field"><label for="briefService">Tipo de solução</label><select id="briefService" name="service" aria-describedby="serviceHelp"><option>Outro / ainda não sei</option><option>Site ou landing page</option><option>Aplicativo mobile</option><option>Sistema web / CRM</option><option>APIs e integrações</option><option>Dados e automação</option><option>Segurança e privacidade</option><option>Manutenção mensal</option></select><span id="serviceHelp" class="field-help">Escolha a categoria mais próxima.</span></div>
 <div class="field"><label for="briefBudget">Investimento aproximado</label><select id="briefBudget" name="budget" aria-describedby="budgetHelp"><option>A definir</option><option>Até R$ 650</option><option>R$ 650 – 1.500</option><option>R$ 1.500 – 3.000</option><option>R$ 3.000 – 8.000</option><option>Acima de R$ 8.000</option></select><span id="budgetHelp" class="field-help">Pode ser ajustado na conversa.</span></div>
-<div class="field wide"><label for="briefGoal">Objetivo ou necessidade</label><textarea id="briefGoal" name="goal" required aria-describedby="goalHelp goalError" placeholder="O que deseja construir ou melhorar?"></textarea><span id="goalHelp" class="field-help">Obrigatório; descreva brevemente o que precisa.</span><span id="goalError" class="field-error" hidden></span></div>
+<div class="field wide"><label for="briefGoal">Objetivo ou necessidade</label><textarea id="briefGoal" name="goal" maxlength="1200" required autocomplete="off" aria-describedby="goalHelp goalError" placeholder="O que deseja construir ou melhorar?"></textarea><span id="goalHelp" class="field-help">Obrigatório; descreva brevemente o objetivo, sem senhas, documentos ou dados sensíveis.</span><span id="goalError" class="field-error" hidden></span></div>
 </div><div class="dialog-actions"><button class="btn primary" type="submit">Gerar resumo</button><button class="btn" type="button" data-close>Cancelar</button></div>
 </form>
 <section class="brief-result" id="briefResult" hidden aria-labelledby="resultTitle" aria-live="polite"><h3 id="resultTitle" tabindex="-1">✓ Resumo pronto</h3><dl id="briefPreview"></dl><p class="brief-note">Revise os dados antes de compartilhar. Nenhuma informação foi enviada.</p><div class="dialog-actions"><a class="btn outline" id="sendBrief" hidden>Enviar por e-mail ↗</a><button class="btn" type="button" id="copyBrief">Copiar texto</button><button class="btn" type="button" id="saveBrief">Baixar .txt</button></div><p id="briefFeedback" class="brief-note" role="status" aria-live="polite"></p></section>
@@ -256,7 +254,7 @@ Authorization: Bearer …
    <input id="chatInput" type="text" inputmode="text" enterkeyhint="send" maxlength="400" aria-label="Qual é sua dúvida?" placeholder="Qual é sua dúvida?" autocomplete="off" spellcheck="false">
    <button class="chat-send" type="submit" id="chatSend" aria-label="Enviar mensagem" title="Enviar mensagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 4 15 8-15 8 3-8-3-8Z"/><path d="M8 12h12"/></svg></button>
   </div>
-  <div class="chat-foot"><select class="chat-locale" id="chatLocale" aria-label="Idioma da conversa" title="Idioma da conversa"><option value="pt-BR">PT</option><option value="en">EN</option><option value="es">ES</option></select><button type="button" class="chat-link-button" id="chatHuman">Falar com Fernando</button><button type="button" class="chat-link-button" id="chatPrivacy" data-privacy aria-haspopup="dialog">Privacidade e dados</button><small id="chatFooter">A conversa fica nesta sessão.</small></div>
+  <div class="chat-foot"><select class="chat-locale" id="chatLocale" aria-label="Idioma da conversa" title="Idioma da conversa"><option value="pt-BR">PT</option><option value="en">EN</option><option value="es">ES</option></select><button type="button" class="chat-link-button" id="chatHuman">Falar com Fernando</button><button type="button" class="chat-link-button" id="chatPrivacy" data-privacy aria-haspopup="dialog">Privacidade e dados</button><small id="chatFooter">A conversa fica nesta página.</small></div>
  </form>
  <section class="chat-handoff" id="chatHandoff" aria-labelledby="chatHandoffTitle" hidden>
   <h3 id="chatHandoffTitle">Fale direto com Fernando</h3><p id="chatHandoffInfo">Se quiser, edite a mensagem abaixo. Nada é enviado automaticamente.</p>
@@ -266,12 +264,12 @@ Authorization: Bearer …
  </section>
 </aside>
 
-<script defer src="assets/js/i18n.js?v=0.4.1"></script>
-<script defer src="assets/js/site.js?v=0.4.1"></script>
+<script defer src="assets/js/i18n.js?v=0.5.0"></script>
+<script defer src="assets/js/site.js?v=0.5.0"></script>
 
-<script defer src="assets/js/planets.js?v=0.4.1"></script>
-<script defer src="assets/js/chat-engine.js?v=0.4.1"></script>
-<script defer src="assets/js/chat-viewport.js?v=0.4.1"></script>
-<script defer src="assets/js/chat.js?v=0.4.1"></script>
+<script defer src="assets/js/planets.js?v=0.5.0"></script>
+<script defer src="assets/js/chat-engine.js?v=0.5.0"></script>
+<script defer src="assets/js/chat-viewport.js?v=0.5.0"></script>
+<script defer src="assets/js/chat.js?v=0.5.0"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@
   input:['Qual é sua dúvida?','What’s your question?','¿Cuál es tu duda?'],
   send:['Enviar mensagem','Send message','Enviar mensaje'],
   privacy:['Privacidade e dados','Privacy and data','Privacidad y datos'],
-  footer:['A conversa fica nesta sessão.','Chat stays in this session.','El chat queda en esta sesión.'],
+  footer:['A conversa fica nesta página.','Chat stays on this page.','La conversación queda en esta página.'],
   human:['Falar com Fernando','Talk to Fernando','Hablar con Fernando'],
   landing:['Quanto custa uma landing page?','How much is a landing page?','¿Cuánto cuesta una landing page?'],
   apps:['Preço de aplicativo','App pricing','Precio de una app'],
@@ -120,6 +120,7 @@
   message(engine.welcome(),'bot');if(!handoff.hidden)updateHandoffLinks();viewport?.schedule();
  });
  $chat('chatClose').addEventListener('click',()=>closeChat());
+ document.addEventListener('holtz:clear-local-data',()=>{reset();$chat('chatWhatsApp').removeAttribute('href');$chat('chatEmail').removeAttribute('href');viewport?.schedule()});
  $chat('chatReset').addEventListener('click',()=>{reset();focusEditor(input);viewport?.schedule()});
  $chat('chatHuman').addEventListener('click',openHandoff);
  $chat('chatBack').addEventListener('click',back);
