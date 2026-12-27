@@ -302,12 +302,12 @@ function paint(s){
  s.canvas.dataset.renderer=gl&&!gpuFailed?'webgl':'canvas';
  return true;
 }
-let raf=0,last=0;
+let raf=0,last=0,pageSuspended=false,visibilityFrame=0;
 const dialogOpen=()=>['dialogOpen','chatOpen','menuOpen'].some(key=>document.documentElement.dataset[key]==='true');
-const isOrbit=()=>document.documentElement.dataset.motion==='orbit'&&!document.hidden&&!dialogOpen();
+const isOrbit=()=>document.documentElement.dataset.motion==='orbit'&&!document.hidden&&!pageSuspended&&!dialogOpen();
 function tick(t){
  raf=0;
- if(dialogOpen()){last=0;return}
+ if(document.hidden||pageSuspended||dialogOpen()){last=0;return}
  const auto=isOrbit();
  const dragging=states.some(s=>s.visible&&s.drag);
  const interval=gl&&!gpuFailed?(touchDevice.matches?42:33):(dragging?85:touchDevice.matches?200:160);
@@ -328,16 +328,27 @@ function tick(t){
  }
  if(states.some(s=>s.visible&&ready(s)&&(auto||s.dirty)))wake();
 }
-function wake(){if(!raf&&!document.hidden&&!dialogOpen())raf=requestAnimationFrame(tick)}
+function wake(){if(!raf&&!document.hidden&&!pageSuspended&&!dialogOpen())raf=requestAnimationFrame(tick)}
 function ensure(s){load(s.key);if(s.key==='earth')load('clouds');if(s.conf.ring===1)load('rings');s.dirty=true;wake()}
-const observer='IntersectionObserver'in window?new IntersectionObserver(entries=>{
- for(const e of entries){const s=states.find(i=>i.fig===e.target);s.visible=e.isIntersecting;if(s.visible)ensure(s)}
+// Recheck actual geometry when an embedded browser resumes or changes viewport.
+function syncVisiblePlanets(){
+ if(document.hidden||pageSuspended)return;
+ const viewport=innerHeight;
+ for(const s of states){
+  const r=s.fig.getBoundingClientRect(),visible=r.height>0&&r.bottom>=-60&&r.top<=viewport+60;
+  if(visible===s.visible)continue;
+  s.visible=visible;if(visible)ensure(s);
+ }
  wake();
-},{rootMargin:'60px 0px',threshold:0}):null;
+}
+function scheduleVisibility(){
+ if(!visibilityFrame&&!document.hidden&&!pageSuspended)visibilityFrame=requestAnimationFrame(()=>{visibilityFrame=0;syncVisiblePlanets()});
+}
+const observer='IntersectionObserver'in window?new IntersectionObserver(scheduleVisibility,{rootMargin:'60px 0px',threshold:0}):null;
 const reset=s=>{s.yaw=s.conf.yaw;s.pitch=s.conf.pitch;s.phase=0;s.dirty=true;wake()};
 for(const s of states){
  const {canvas,fig}=s;
- if(observer)observer.observe(fig);else{s.visible=true;ensure(s)}
+ if(observer)observer.observe(fig);
  canvas.addEventListener('pointerdown',e=>{
   if(!e.isPrimary||(e.button!==0&&e.pointerType==='mouse'))return;
   s.drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.classList.add('dragging');
@@ -367,5 +378,17 @@ for(const s of states){
 if('ResizeObserver'in window){const ro=new ResizeObserver(()=>{for(const s of states)if(s.visible)s.dirty=true;wake()});states.forEach(s=>ro.observe(s.fig))}
 else window.addEventListener('resize',()=>{for(const s of states)s.dirty=true;wake()});
 new MutationObserver(()=>{for(const s of states)if(s.visible)s.dirty=true;wake()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-motion','data-dialog-open','data-chat-open','data-menu-open']});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;last=0}else{states.forEach(s=>s.dirty=true);wake()}});
+const suspend=()=>{
+ if(raf)cancelAnimationFrame(raf);raf=0;last=0;
+ if(visibilityFrame)cancelAnimationFrame(visibilityFrame);visibilityFrame=0;
+ for(const s of states){s.drag=null;s.canvas.classList.remove('dragging')}
+};
+const resume=()=>{if(document.hidden||pageSuspended)return;syncVisiblePlanets();states.forEach(s=>{if(s.visible)s.dirty=true});wake()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else resume()});
+window.addEventListener('pagehide',()=>{pageSuspended=true;suspend()});
+window.addEventListener('pageshow',()=>{pageSuspended=false;resume()});
+window.addEventListener('focus',resume);
+window.addEventListener('scroll',scheduleVisibility,{passive:true});
+window.addEventListener('resize',scheduleVisibility,{passive:true});
+syncVisiblePlanets();
 })();

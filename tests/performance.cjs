@@ -16,7 +16,7 @@ const url=process.env.BASE_URL||'http://localhost:8000/';
   assert(metrics.fcp>0&&metrics.fcp<7000,'FCP regression budget 7s on simulated constrained mobile');
   assert(metrics.bytes<1200000,'initial resource budget 1.2 MB');
   assert.deepEqual(metrics.external,[]);
-  assert.equal(metrics.motion,'calm','Mobile starts with calm motion and can opt into orbit');
+  assert.equal(metrics.motion,'orbit','Mobile starts with orbit unless reduced motion is requested');
   assert(metrics.fonts.some(f=>f.family==='Fraunces'&&f.status==='loaded'));
   assert(metrics.fonts.some(f=>f.family==='Inter Tight'&&f.status==='loaded'));
  }finally{await browser.close()}

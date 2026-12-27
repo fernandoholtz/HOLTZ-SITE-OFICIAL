@@ -19,7 +19,8 @@ const overlayOpen=()=>['dialogOpen','chatOpen','menuOpen'].some(key=>root.datase
 
 /* M1. Movimento */
 const economicalConnection=()=>navigator.connection?.saveData===true||['slow-2g','2g'].includes(navigator.connection?.effectiveType);
-const defaultMotion=()=>prefersReduced.matches||coarsePointer.matches||economicalConnection()?'calm':'orbit';
+// Touch and slow connections limit rendering cost, not the visual experience.
+const defaultMotion=()=>prefersReduced.matches?'calm':'orbit';
 let motion=defaultMotion(),motionExplicit=false;
 const root=document.documentElement;
 function setMotion(next,explicit=false){
@@ -42,17 +43,19 @@ function setMotion(next,explicit=false){
 }
 function bindMotion(){
  ['#motionSelect'].forEach(id=>$(id).addEventListener('change',e=>setMotion(e.currentTarget.value,true)));
- prefersReduced.addEventListener('change',e=>{if(!motionExplicit)setMotion(defaultMotion())});
+ const onPreferenceChange=()=>{if(!motionExplicit)setMotion(defaultMotion())};
+ if(prefersReduced.addEventListener)prefersReduced.addEventListener('change',onPreferenceChange);
+ else prefersReduced.addListener?.(onPreferenceChange);
 }
 
 /* M2. Cena multi-plano, meteoros e renderização */
 const canvas=$('#stars'),ctx=canvas.getContext('2d'),meteorCanvas=$('#meteorCanvas'),meteorCtx=meteorCanvas.getContext('2d');
 
 let sceneWidth=0,sceneHeight=0,stars=[],sceneFrame=0,lastDraw=0,meteors=[],starsVisible=true,resizeTimer=0;
-let sceneScroll=0,sunPointer=null;
+let sceneScroll=0,sunPointer=null,pageSuspended=false;
 let meteorElapsed=0,meteorLastTick=null,meteorPlan=[],meteorCursor=0;
 function resizeScene(){
- if(!ctx||motion==='paused'||document.hidden)return;
+ if(!ctx||motion==='paused'||document.hidden||pageSuspended)return;
  sceneWidth=innerWidth;sceneHeight=innerHeight;
  const dpr=Math.min(devicePixelRatio||1,coarsePointer.matches?1.25:1.5);
  canvas.width=Math.round(sceneWidth*dpr);canvas.height=Math.round(sceneHeight*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -63,7 +66,7 @@ function resizeScene(){
  pauseMeteors();drawScene(performance.now(),false);
 }
 function drawScene(t,animate=false){
- if(!ctx||!starsVisible||document.hidden||motion==='paused'||!sceneHeight)return;
+ if(!ctx||!starsVisible||document.hidden||pageSuspended||motion==='paused'||!sceneHeight)return;
  ctx.clearRect(0,0,sceneWidth,sceneHeight);
  for(const star of stars){
   const alpha=(star.bright?.48:.19+star.depth*.23)*(animate?.79+.21*Math.sin(t*.00115+star.phase):1);
@@ -138,7 +141,7 @@ function drawMeteors(t,animate){
  meteorCtx.clearRect(0,0,sceneWidth,sceneHeight);
  if(!animate){pauseMeteors();return}
  if(!meteorPlan.length)resetMeteorCycle(t);
- if(meteorLastTick!==null)meteorElapsed+=Math.max(0,t-meteorLastTick);
+ if(meteorLastTick!==null)meteorElapsed+=Math.min(200,Math.max(0,t-meteorLastTick));
  meteorLastTick=t;
  if(meteorElapsed>=METEOR_CYCLE){
   meteorElapsed%=METEOR_CYCLE;meteorPlan=planMeteors(false);meteorCursor=0;
@@ -178,8 +181,8 @@ function drawMeteors(t,animate){
 function stopScene(){if(sceneFrame)cancelAnimationFrame(sceneFrame);sceneFrame=0;pauseMeteors();meteorCtx?.clearRect(0,0,sceneWidth,sceneHeight)}
 function sceneTick(t){
  sceneFrame=0;
- if(motion!=='orbit'||document.hidden||!starsVisible||overlayOpen())return;
- if(t-lastDraw>=1000/(coarsePointer.matches?24:30)){
+ if(motion!=='orbit'||document.hidden||pageSuspended||!starsVisible||overlayOpen())return;
+ if(t-lastDraw>=1000/(economicalConnection()?15:coarsePointer.matches?24:30)){
   lastDraw=t;drawScene(t,true);
   if(sunPointer){root.style.setProperty('--sun-x',sunPointer.x+'px');root.style.setProperty('--sun-y',sunPointer.y+'px');sunPointer=null}
  }
@@ -187,7 +190,7 @@ function sceneTick(t){
 }
 function refreshScene(){
  stopScene();
- if(!starsVisible||document.hidden||motion==='paused'||overlayOpen())return;
+ if(!starsVisible||document.hidden||pageSuspended||motion==='paused'||overlayOpen())return;
  if(motion==='orbit'){lastDraw=0;sceneFrame=requestAnimationFrame(sceneTick)}
  else drawScene(performance.now(),false);
 }
@@ -199,7 +202,19 @@ function bindScene(){
   refreshScene();
  });
  window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(motion!=='paused'){resizeScene();refreshScene()}},160)});
- document.addEventListener('visibilitychange',()=>{if(document.hidden){stopScene();if(scrollFrame){cancelAnimationFrame(scrollFrame);scrollFrame=0}if(lightFrame){cancelAnimationFrame(lightFrame);lightFrame=0}}else if(motion!=='paused'){if(sceneWidth!==innerWidth||sceneHeight!==innerHeight)resizeScene();refreshScene();scheduleScroll()}});
+ // Embedded browsers may restore a cached page without a fresh startup.
+ const suspend=()=>{stopScene();if(scrollFrame){cancelAnimationFrame(scrollFrame);scrollFrame=0}if(lightFrame){cancelAnimationFrame(lightFrame);lightFrame=0}};
+ const resume=()=>{
+  if(pageSuspended||document.hidden||motion==='paused')return;
+  const changed=sceneWidth!==innerWidth||sceneHeight!==innerHeight;
+  if(changed)resizeScene();
+  if(changed||!sceneFrame)refreshScene();
+  scheduleScroll();
+ };
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else resume()});
+ window.addEventListener('pagehide',()=>{pageSuspended=true;suspend()});
+ window.addEventListener('pageshow',()=>{pageSuspended=false;resume()});
+ window.addEventListener('focus',resume);
 }
 
 /* M3. Órbita e micro-interações */

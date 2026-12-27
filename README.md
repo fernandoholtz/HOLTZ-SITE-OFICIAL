@@ -1,6 +1,6 @@
 # holtz. — Estúdio digital independente
 
-Site comercial de Fernando Holtz Ventura. Versão de homologação v0.5.0, baseada no protótipo aprovado em 25/12/2026.
+Site comercial de Fernando Holtz Ventura. Versão de homologação v0.5.1, baseada no protótipo aprovado em 25/12/2026.
 
 ## Executar localmente
 
@@ -90,3 +90,7 @@ Texturas baseadas nos materiais indicados no rodapé do protótipo: [Solar Syste
 ## Atendimento assistido
 
 O piloto local está ativo. A proposta para uma futura camada generativa, limites e proteção da chave está em [docs/atendimento-ia.md](docs/atendimento-ia.md). Nenhuma chave ou serviço externo de IA foi ativado nesta versão.
+
+## Homologação v0.5.1
+
+O [ajuste de movimento em navegadores móveis](docs/homologacao-v0.5.1.md) documenta a causa, os controles preservados e a homologação pendente nos aparelhos físicos.

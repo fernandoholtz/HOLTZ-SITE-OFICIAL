@@ -21,6 +21,7 @@ jobs:
           node tests/chat.cjs
           node tests/chat-knowledge.cjs
           node tests/chat-viewport.cjs
+          node tests/motion-policy.cjs
       - name: Instalar navegador de teste
         run: |
           npm install --no-save --no-package-lock playwright@1.62.1 axe-core@4.10.3
@@ -31,7 +32,7 @@ jobs:
           for i in {1..20}; do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
           export BASE_URL=http://127.0.0.1:8000/
           status=0
-          for test in tests/smoke.cjs tests/chat-smoke.cjs tests/mobile.cjs tests/security.cjs tests/accessibility.cjs tests/performance.cjs tests/cross-browser.cjs; do
+          for test in tests/smoke.cjs tests/chat-smoke.cjs tests/mobile.cjs tests/security.cjs tests/accessibility.cjs tests/performance.cjs tests/cross-browser.cjs tests/motion.cjs; do
             echo "::group::$test"
             node "$test" || status=1
             echo "::endgroup::"
